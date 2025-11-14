@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aventuras pelo Mundo 🌍 - Seu Portal de Viagens</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos base para o corpo e HTML */
+        html {
+            /* scroll-behavior: smooth; // JS handles this with offset */
+        }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            display: flex; 
+            flex-direction: column; 
+            min-height: 100vh; 
+            background-color: #f3f4f6; 
+        }
+        /* Estilo do cabeçalho do site */
+        .site-header {
+            background-image: linear-gradient(120deg, #3b82f6 0%, #8b5cf6 100%); 
+        }
+        /* Estilos para os cartões de conteúdo */
+        .content-card { 
+            background-color: white; 
+            border-radius: 0.75rem; 
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.07); 
+            transition: transform 0.3s ease, box-shadow 0.3s ease; 
+            margin-bottom: 2.5rem; 
+            border: 1px solid #e5e7eb; 
+        }
+        .content-card:hover { 
+            transform: translateY(-6px); 
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.08); 
+        }
+        /* Estilos para a barra de navegação principal */
+        nav#mainNav {
+            position: sticky;
+            top: 1rem; 
+            z-index: 50;
+            transition: top 0.3s;
+            background-color: rgba(255, 255, 255, 0.95); 
+            backdrop-filter: blur(8px); 
+        }
+        /* Estilos para os links de navegação */
+        .nav-link { 
+            padding: 0.6rem 1.1rem; 
+            border-radius: 0.5rem; 
+            transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease; 
+        }
+        .nav-link:hover {
+            background-color: #eef2ff; 
+            color: #3730a3; 
+            transform: translateY(-1px);
+        }
+        .nav-link.active { 
+            background-color: #4f46e5; 
+            color: white; 
+            font-weight: 600; 
+            box-shadow: 0 2px 4px rgba(79, 70, 229, 0.3);
+        }
+        /* Estilos para links de imagem */
+        .image-link img { 
+            transition: transform 0.35s ease, box-shadow 0.35s ease; 
+            border-radius: 0.5rem; 
+        }
+        .image-link:hover img { 
+            transform: scale(1.04); 
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15); 
+        }
+        /* Estilos para botões primários */
+        .btn-primary { 
+            background-color: #4f46e5; 
+            color: white; 
+            padding: 0.8rem 1.75rem; 
+            border-radius: 0.5rem; 
+            text-align: center; 
+            display: inline-block; 
+            transition: background-color 0.2s ease, transform 0.2s ease; 
+            font-weight: 500;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .btn-primary:hover { 
+            background-color: #4338ca; 
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(79, 70, 229, 0.2);
+        }
+        /* Estilos para botões secundários */
+        .btn-secondary {
+            background-color: #64748b; 
+            color: white; 
+            padding: 0.6rem 1.2rem; 
+            border-radius: 0.5rem; 
+            text-align: center; 
+            display: inline-block; 
+            transition: background-color 0.2s ease, transform 0.2s ease; 
+            margin-top: 1.5rem;
+            font-weight: 500;
+        }
+        .btn-secondary:hover {
+             background-color: #475569; 
+             transform: translateY(-1px);
+        }
+
+        /* Ajustes de padding para secções de conteúdo */
+        main section[id] {
+            padding-top: 100px; 
+            margin-top: -80px; 
+        }
+        main section[id]:first-child {
+             padding-top: 20px; 
+             margin-top: 0px;
+        }
+
+        /* Estilos para as secções de continente no hub */
+        .hub-content .continent-section {
+            background-color: #f0f9ff; 
+            padding: 1.75rem;
+            border-radius: 0.75rem; 
+            border: 1px solid #d1d5db; 
+            display: flex; 
+            flex-direction: column; 
+            height: 100%; 
+            cursor: pointer; /* Adicionado para indicar que é clicável */
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .hub-content .continent-section:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .hub-content .continent-section h3 { 
+            font-size: 1.85rem; 
+            border-bottom: 3px solid #60a5fa; 
+            padding-bottom: 0.8rem; 
+            margin-bottom: 1.25rem; 
+            color: #1e3a8a; 
+        }
+        .hub-content .country-listing { 
+            margin-bottom: 1rem;
+        }
+        .hub-content .country-listing:last-child {
+            margin-bottom: 0;
+        }
+        .hub-content .country-listing h4 {
+            font-size: 1.35rem;
+            color: #3730a3; 
+            margin-top: 0; 
+            margin-bottom: 0.6rem;
+        }
+        .hub-content .country-listing p {
+            font-size: 0.95rem;
+            color: #4b5563; 
+            margin-bottom: 0.75rem;
+            flex-grow: 1; 
+        }
+        .hub-content .destination-link { 
+            display: inline-block; 
+            padding: 0.35rem 0.75rem; 
+            color: #3b82f6; 
+            text-decoration: none; 
+            transition: color 0.2s ease, background-color 0.2s ease; 
+            cursor: pointer;
+            border-radius: 0.375rem; 
+            font-weight: 500;
+            border: 1px solid transparent;
+            margin-top: auto; 
+        }
+        .hub-content .destination-link:hover { 
+            color: #1d4ed8; 
+            background-color: #dbeafe; 
+            border-color: #93c5fd; 
+            text-decoration: none; 
+        }
+        
+        /* Estilos para os cartões de roteiro */
+        .hub-content .roteiro-card {
+            background-color: #eef2ff; 
+            padding: 1.5rem; 
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem; 
+            border: 1px solid #c7d2fe; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .hub-content .roteiro-card h5 {
+            font-size: 1.35rem; 
+            color: #3730a3; 
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+         .hub-content .roteiro-card p {
+            font-size: 0.95rem; 
+            color: #4338ca; 
+            line-height: 1.6;
+        }
+        .hub-content .roteiro-card .roteiro-locais {
+            margin-top: 0.5rem;
+            margin-bottom: 0.75rem;
+            font-style: italic;
+            color: #4f46e5; 
+        }
+         .hub-content .roteiro-card .roteiro-duracao {
+            font-weight: 500;
+            color: #5b21b6; 
+            margin-top: 0.75rem;
+            font-size: 0.9rem;
+        }
+
+        /* Estilos para os itens de conteúdo detalhado (escondidos por padrão) */
+        .detail-content-item { 
+            display: none; 
+            visibility: hidden;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.4s ease-out, transform 0.4s ease-out, visibility 0.4s;
+            border: 1px solid #e5e7eb;
+            padding: 2rem; 
+            margin-top: 2rem;
+            border-radius: 0.75rem;
+            background-color: #ffffff; 
+        }
+        .detail-content-item.detail-visible {
+            display: block; 
+            visibility: visible;
+            opacity: 1;
+            transform: translateY(0px);
+        }
+
+        /* Estilos para elementos de formulário */
+        .form-input { border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full transition: all 0.3s ease-in-out; }
+        .form-label { display: block; text-sm font-medium text-gray-700 mb-1;}
+        .btn-submit { background-color: #4f46e5; color: white; padding: 0.75rem 1.5rem; border-radius: 0.5rem; font-semibold hover:bg-indigo-700 transition duration-150 ease-in-out w-full sm:w-auto; }
+        .btn-submit:hover { background-color: #4338ca; }
+        /* Estilos para imagens de destino e roteiro */
+        .destination-image, .roteiro-image { border-radius: 0.75rem; box-shadow: 0 6px 12px rgba(0,0,0,0.1); margin-bottom: 1.75rem;}
+        /* Estilos para destaques de dias em roteiros */
+        .day-highlight { background-color: #fffbeb; border-left: 4px solid #facc15; padding: 1.25rem; margin-bottom: 1.25rem; border-radius: 0.375rem;}
+        /* Estilos para categorias e secções de dicas */
+        .tip-category h3 { border-left: 4px solid #60a5fa; padding-left: 1rem; color: #1e3a8a; }
+        .tip-section h4 { border-left: 3px solid #34d399; padding-left: 1rem; color: #047857;}
+
+        /* Estilos para funcionalidades da API Gemini */
+        .btn-interesse {
+            background-color: #e5e7eb; /* Gray 200 */
+            color: #374151; /* Gray 700 */
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.375rem; /* rounded-md */
+            font-size: 0.875rem; /* text-sm */
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        .btn-interesse:hover {
+            background-color: #d1d5db; /* Gray 300 */
+        }
+        .btn-interesse.selected {
+            background-color: #4f46e5; /* Indigo 600 */
+            color: white;
+            font-weight: 600;
+        }
+        .gemini-output {
+            white-space: pre-wrap; /* Preserve line breaks from Gemini */
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #374151; /* Gray 700 */
+        }
+        .loading-text {
+            color: #4f46e5; /* Indigo 600 */
+            font-style: italic;
+        }
+        /* Estilo para o spinner de carregamento */
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-left-color: #4f46e5;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+    <div class="container mx-auto p-4 max-w-7xl">
+        <header class="site-header text-white p-12 text-center rounded-xl shadow-xl mb-10">
+            <h1 class="text-5xl md:text-7xl font-bold tracking-tight">Aventuras pelo Mundo 🌍</h1>
+            <p class="text-xl md:text-2xl mt-4 opacity-90">Seu passaporte para o extraordinário!</p>
+        </header>
+
+        <nav id="mainNav" class="bg-white shadow-lg rounded-xl p-4 mb-10" aria-label="Navegação Principal">
+            <ul class="flex flex-wrap justify-center items-center space-x-1 sm:space-x-3 md:space-x-4">
+                <li><a href="#home" class="nav-link active px-3 py-2 text-sm" aria-current="page">Home</a></li>
+                <li><a href="#destinos-hub" class="nav-link px-3 py-2 text-sm">Destinos Exóticos</a></li>
+                <li><a href="#dicas-hub" class="nav-link px-3 py-2 text-sm">Dicas de Viagem</a></li>
+                <li><a href="#roteiros-hub" class="nav-link px-3 py-2 text-sm">Roteiros Incríveis</a></li>
+                <li><a href="#contato" class="nav-link px-3 py-2 text-sm">Contatos</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <section id="home" aria-labelledby="home-heading">
+                <div id="sobre" class="content-card p-8 md:p-10">
+                    <h2 id="home-heading" class="text-3xl md:text-4xl font-semibold text-blue-700 mb-8 text-center">Bem-vindo ao Nosso Mundo de Aventuras!</h2>
+                    <p class="text-lg text-gray-700 leading-relaxed mb-5">
+                        O "Aventuras pelo Mundo" é o seu portal definitivo para explorar o mundo! Aqui, compartilhamos paixão por viagens, oferecendo guias detalhados, dicas valiosas e inspiração para sua próxima jornada. Seja você um aventureiro experiente ou um viajante de primeira viagem, nosso objetivo é ajudá-lo a descobrir destinos fascinantes, planear roteiros inesquecíveis e vivenciar culturas diversas.
+                    </p>
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        Navegue por nossos conteúdos de destaque e comece a sonhar com sua próxima escapada. O mundo está esperando por você!
+                    </p>
+                </div>
+
+                <div id="destaques" class="content-card p-8 md:p-10">
+                    <h2 class="text-3xl md:text-4xl font-semibold text-blue-700 mb-10 text-center">Conteúdos em Destaque</h2>
+                    <div class="grid md:grid-cols-3 gap-10">
+                        <div class="p-6 flex flex-col items-center text-center bg-slate-50 rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300">
+                            <h3 class="text-2xl font-semibold text-indigo-700 mb-5">Destinos Exóticos</h3>
+                            <a href="#destinos-hub" class="image-link block mb-5 main-nav-scroller" aria-label="Descobrir Destinos Exóticos">
+                                <img src="img/1.jpg" alt="[Imagem de Praia paradisíaca em ilha exótica]" class="w-full h-52 object-cover rounded-lg shadow-lg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/cccccc/ffffff?text=Imagem+Indisponível';">
+                            </a>
+                            <p class="text-gray-600 leading-relaxed mb-5">Explore lugares remotos, culturas vibrantes e paisagens de tirar o fôlego.</p>
+                            <a href="#destinos-hub" class="btn-primary main-nav-scroller">Descobrir Destinos</a>
+                        </div>
+                        <div class="p-6 flex flex-col items-center text-center bg-slate-50 rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300">
+                            <h3 class="text-2xl font-semibold text-indigo-700 mb-5">Dicas de Viagem</h3>
+                            <a href="#dicas-hub" class="image-link block mb-5 main-nav-scroller" aria-label="Ver Dicas de Viagem">
+                                <img src="img/2.jpg" alt="[Imagem de Mapa e bússola para planeamento]" class="w-full h-52 object-cover rounded-lg shadow-lg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/cccccc/ffffff?text=Imagem+Indisponível';">
+                            </a>
+                            <p class="text-gray-600 leading-relaxed mb-5">Conselhos para planear, economizar e aproveitar ao máximo sua aventura.</p>
+                            <a href="#dicas-hub" class="btn-primary main-nav-scroller">Ver Dicas</a>
+                        </div>
+                        <div class="p-6 flex flex-col items-center text-center bg-slate-50 rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300">
+                            <h3 class="text-2xl font-semibold text-indigo-700 mb-5">Roteiros Incríveis</h3>
+                            <a href="#roteiros-hub" class="image-link block mb-5 main-nav-scroller" aria-label="Explorar Roteiros Incríveis">
+                                <img src="img/3.jpg" alt="[Imagem de Estrada cénica em montanhas]" class="w-full h-52 object-cover rounded-lg shadow-lg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/cccccc/ffffff?text=Imagem+Indisponível';">
+                            </a>
+                            <p class="text-gray-600 leading-relaxed mb-5">Itinerários detalhados e inspiradores para experiências inesquecíveis.</p>
+                            <a href="#roteiros-hub" class="btn-primary main-nav-scroller">Explorar Roteiros</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="destinos-hub" aria-labelledby="destinos-heading">
+                <div class="content-card p-8 md:p-10">
+                    <div class="hub-content"> 
+                        <h2 id="destinos-heading" class="text-4xl md:text-5xl font-bold text-blue-700 mb-10 text-center">🏝️ Destinos Exóticos por Continente</h2>
+                        <p class="text-lg text-gray-700 leading-relaxed mb-12 text-center max-w-4xl mx-auto">
+                            Navegue pelos continentes e descubra paisagens e culturas que desafiam o comum. Clique em um destino para mais detalhes e inspire-se para sua próxima grande aventura!
+                        </p>
+                        
+                        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-10 continent-section-grid">
+                            <div class="continent-section">
+                                <h3>✈️ África</h3>
+                                <div class="country-listing">
+                                    <h4>Marrocos</h4>
+                                    <p>Deserto do Saara, Marrakech, Chefchaouen</p>
+                                    <span role="button" tabindex="0" onclick="showDetailContent('destinos-hub', 'destino-marrocos-content')" class="destination-link" aria-label="Saiba mais sobre Marrocos">🔗 Saiba mais sobre Marrocos</span>
+                                </div>
+                                <div class="country-listing">
+                                    <h4>Quénia</h4>
+                                    <p>Reserva Masai Mara, Lago Nakuru, Monte Quénia</p>
+                                    <span role="button" tabindex="0" onclick="showDetailContent('destinos-hub', 'destino-quenia-content')" class="destination-link" aria-label="Saiba mais sobre o Quénia">🔗 Saiba mais sobre o Quénia</span>
+                                </div>
+                                <div class="country-listing">
+                                    <h4>África do Sul</h4>
+                                    <p>Parque Kruger, Montanha da Mesa, Garden Route</p>
+                                    <span role="button" tabindex="0" onclick="showDetailContent('destinos-hub', 'destino-africadosul-content')" class="destination-link" aria-label="Saiba mais sobre a África do Sul">🔗 Saiba mais sobre a África do Sul</span>
+                                </div>
+                            </div>
+
+                            <div class="continent-section">
+                                <h3>✈️ América</h3>
+                                <div class="country-listing">
+                                    <h4>Peru</h4>
+                                    <p>Machu Picchu, Vale Sagrado, Lago Titicaca</p>
+                                    <span role="button" tabindex="0" onclick="showDetailContent('destinos-hub', 'destino-peru-content')" class="destination-link" aria-label="Saiba mais sobre o Peru">🔗 Saiba mais sobre o Peru</span>
+                                </div>
+                                <div class="country-listing">
+                                    <h4>Costa Rica</h4>
+                                    <p>Vulcão Arenal, Floresta de Monteverde, Praia de Manuel Antonio</p>
+                                    <span role="button" tabindex="0" onclick="showDetailContent('destinos-hub', 'destino-costarica-content')" class="destination-link" aria-label="Saiba mais sobre a Costa Rica">🔗 Saiba mais sobre a Costa Rica</span>
+                                </div>
+                                <div class="country-listing">
+                                    <h4>Brasil</h4>
+                                    <p>Lençóis Maranhenses, Chapada Diamantina, Jalapão</p>
+                                    <span role="button" tabindex="0" onclick="showDetailContent('destinos-hub', 'destino-brasil-content')" class="destination-link" aria-label="Saiba mais sobre o Brasil">🔗 Saiba mais sobre o Brasil</span>
+                                </div>
+                            </div>
+
+                            <div class="continent-section">
+                                <h3>✈️ Ásia</h3>
+                                <div class="country-listing">
+                                    <h4>Tailândia</h4>
+                                    <p>Phi Phi Islands, Chiang Mai, Templo Branco</p>
+                                    <span role="button" tabindex="0" onclick="showDetailContent('destinos-hub', 'destino-tailandia-content')" class="destination-link" aria-label="Saiba mais sobre a Tailândia">🔗 Saiba mais sobre a Tailândia</span>
+                                </div>
+                                <div class="country-listing">
+                                    <h4>Vietname</h4>
+                                    <p>Baía de Ha Long, Sapa, Hoi An</p>
+                                    <span role="button" tabindex="0" onclick="showDetailContent('destinos-hub', 'destino-vietna-content')" class="destination-link" aria-label="Saiba mais sobre o Vietname">🔗 Saiba mais sobre o Vietname</span>
+                                </div>
+                                <div class="country-listing">
+                                    <h4>Mongólia</h4>
+                                    <p>Deserto de Gobi, Lago Khövsgöl, Festival Naadam</p>
+                                    <span role="button" tabindex="0" onclick="showDetailContent('destinos-hub', 'destino-mongolia-content')" class="destination-link" aria-label="Saiba mais sobre a Mongólia">🔗 Saiba mais sobre a Mongólia</span>
+                                </div>
+                            </div>
+                        
+                            <div class="continent-section">
+                                <h3>✈️ Europa</h3>
+                                <div class="country-listing">
+                                    <h4>Islândia</h4>
+                                    <p>Lagoa Azul, Círculo Dourado, Glaciares</p>
+                                    <span role="button" tabindex="0" onclick="showDetailContent('destinos-hub', 'destino-islandia-content')" class="destination-link" aria-label="Saiba mais sobre a Islândia">🔗 Saiba mais sobre a Islândia</span>
+                                </div>
+                                <div class="country-listing">
+                                    <h4>Noruega</h4>
+                                    <p>Fiordes de Geiranger, Aurora Boreal em Tromsø, Cabo Norte</p>
+                                    <span role="button" tabindex="0" onclick="showDetailContent('destinos-hub', 'destino-noruega-content')" class="destination-link" aria-label="Saiba mais sobre a Noruega">🔗 Saiba mais sobre a Noruega</span>
+                                </div>
+                                <div class="country-listing">
+                                    <h4>Montenegro</h4>
+                                    <p>Baía de Kotor, Durmitor, Praia de Sveti Stefan</p>
+                                    <span role="button" tabindex="0" onclick="showDetailContent('destinos-hub', 'destino-montenegro-content')" class="destination-link" aria-label="Saiba mais sobre Montenegro">🔗 Saiba mais sobre Montenegro</span>
+                                </div>
+                            </div>
+                            
+                            <div class="continent-section">
+                                <h3>✈️ Oceânia</h3>
+                                <div class="country-listing">
+                                    <h4>Nova Zelândia</h4>
+                                    <p>Tongariro, Milford Sound, Rotorua</p>
+                                    <span role="button" tabindex="0" onclick="showDetailContent('destinos-hub', 'destino-novazelandia-content')" class="destination-link" aria-label="Saiba mais sobre a Nova Zelândia">🔗 Saiba mais sobre a Nova Zelândia</span>
+                                </div>
+                                <div class="country-listing">
+                                    <h4>Papua-Nova Guiné</h4>
+                                    <p>Monte Wilhelm, Tufi Dive Resort, Tribos de Goroka</p>
+                                    <span role="button" tabindex="0" onclick="showDetailContent('destinos-hub', 'destino-papua-content')" class="destination-link" aria-label="Saiba mais sobre Papua-Nova Guiné">🔗 Saiba mais sobre Papua-Nova Guiné</span>
+                                </div>
+                                <div class="country-listing">
+                                    <h4>Fiji</h4>
+                                    <p>Ilhas Yasawa, Nadi, Coral Coast</p>
+                                    <span role="button" tabindex="0" onclick="showDetailContent('destinos-hub', 'destino-fiji-content')" class="destination-link" aria-label="Saiba mais sobre Fiji">🔗 Saiba mais sobre Fiji</span>
+                                </div>
+                            </div>
+
+                            <div class="continent-section">
+                                <h3>✈️ Antártida</h3>
+                                <div class="country-listing">
+                                    <h4>Antártida</h4>
+                                    <p>Estação Palmer, Ilha Deception, Observação de Pinguins</p>
+                                    <span role="button" tabindex="0" onclick="showDetailContent('destinos-hub', 'destino-antartida-content')" class="destination-link" aria-label="Saiba mais sobre a Antártida">🔗 Saiba mais sobre a Antártida</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="destino-marrocos-content" class="detail-content-item">
+                        <h2 class="text-3xl md:text-4xl font-bold text-blue-700 mb-8 text-center">Marrocos: Cores, Sabores e Desertos</h2>
+                        <img src="img/4.jpg" alt="[Imagem de Mercado colorido em Marrakech]" class="destination-image w-full h-auto object-cover" onerror="this.onerror=null;this.src='https://placehold.co/800x450/cccccc/ffffff?text=Imagem+Indisponível';">
+                        <p class="text-lg text-gray-700 leading-relaxed mb-5">Marrocos é um país de contrastes vibrantes, onde cidades imperiais ancestrais se encontram com paisagens desérticas espetaculares e montanhas imponentes. Explore os souks coloridos de Marrakech, perca-se nas vielas azuis de Chefchaouen e aventure-se pelas dunas douradas do Saara.</p>
+                        <h4 class="text-xl font-semibold text-indigo-700 my-3">Cultura Local:</h4> <p class="text-gray-600 leading-relaxed">Rica herança berbere e árabe, hospitalidade calorosa, artesanato diversificado (tapetes, cerâmica, couro), música tradicional Gnawa e culinária aromática com tagines e cuscuz.</p>
+                        <h4 class="text-xl font-semibold text-indigo-700 my-3">Clima e Melhor Época:</h4> <p class="text-gray-600 leading-relaxed">Primavera (março a maio) e outono (setembro a novembro) oferecem temperaturas agradáveis. O verão pode ser muito quente, especialmente no interior e no deserto.</p>
+                        <h4 class="text-xl font-semibold text-indigo-700 my-3">Dicas de Segurança:</h4> <p class="text-gray-600 leading-relaxed">Tenha cuidado com batedores de carteira em áreas movimentadas. Negocie preços em souks com respeito. Evite andar sozinho em áreas desertas à noite.</p>
+                        
+                        <div class="mt-6 pt-6 border-t border-gray-300">
+                            <h4 class="text-xl font-semibold text-indigo-700 my-3">✨ Planeie seu Roteiro em Marrocos com IA!</h4>
+                            <div id="roteiro-ia-controls-marrocos" class="space-y-3 mb-4">
+                                <div>
+                                    <label for="dias-viagem-marrocos" class="form-label">Número de dias:</label>
+                                    <input type="number" id="dias-viagem-marrocos" value="7" min="1" class="form-input w-full sm:w-1/2 p-2 border border-gray-300 rounded-md">
+                                </div>
+                                <div>
+                                    <label class="form-label">Interesses principais (selecione até 2):</label>
+                                    <div id="interesses-marrocos" class="flex flex-wrap gap-2">
+                                        <button class="btn-interesse" data-interesse="História" aria-pressed="false">História</button>
+                                        <button class="btn-interesse" data-interesse="Cultura Local" aria-pressed="false">Cultura Local</button>
+                                        <button class="btn-interesse" data-interesse="Deserto" aria-pressed="false">Deserto</button>
+                                        <button class="btn-interesse" data-interesse="Gastronomia" aria-pressed="false">Gastronomia</button>
+                                        <button class="btn-interesse" data-interesse="Montanhas" aria-pressed="false">Montanhas</button>
+                                    </div>
+                                </div>
+                                <button id="btn-gerar-roteiro-marrocos" data-country="Marrocos" class="btn-primary text-sm">✨ Gerar Roteiro Sugerido</button>
+                            </div>
+                            <div id="roteiro-gerado-marrocos" class="mt-4 p-4 bg-indigo-50 rounded-md border border-indigo-200 min-h-[100px]">
+                                <p class="text-gray-500 italic">Seu roteiro personalizado para Marrocos aparecerá aqui...</p>
+                            </div>
+                        </div>
+                        <button onclick="showHubContent('destinos-hub', 'destino-marrocos-content')" class="btn-secondary">Voltar aos Destinos</button>
+                    </div>
+
+                    <div id="destino-quenia-content" class="detail-content-item">
+                        <h2 class="text-3xl md:text-4xl font-bold text-blue-700 mb-8 text-center">Quénia: A Emoção do Safári</h2>
+                        <img src="img/5.jpg" alt="[Image of Animais na savana do Masai Mara]" class="destination-image w-full h-auto object-cover" onerror="this.onerror=null;this.src='https://placehold.co/800x450/cccccc/ffffff?text=Imagem+Indisponível';">
+                        <p class="text-lg text-gray-700 leading-relaxed mb-5">O Quénia é o coração da vida selvagem africana, lar da Grande Migração na Reserva Masai Mara. Descubra paisagens de savana, lagos repletos de flamingos e a cultura vibrante do povo Maasai.</p>
+                         <h4 class="text-xl font-semibold text-indigo-700 my-3">Cultura Local:</h4> <p class="text-gray-600 leading-relaxed">Diversidade étnica com mais de 40 tribos, incluindo os Maasai e Kikuyu. Música e dança vibrantes. Swahili e inglês são línguas oficiais.</p>
+                        <h4 class="text-xl font-semibold text-indigo-700 my-3">Clima e Melhor Época:</h4> <p class="text-gray-600 leading-relaxed">Estações secas (jun-out e jan-fev) são ideais para safáris. Grande Migração geralmente de julho a outubro no Masai Mara.</p>
+                        <div class="mt-6 pt-6 border-t border-gray-300">
+                            <h4 class="text-xl font-semibold text-indigo-700 my-3">✨ Planeie seu Roteiro no Quénia com IA!</h4>
+                            <div id="roteiro-ia-controls-quenia" class="space-y-3 mb-4">
+                                <div>
+                                    <label for="dias-viagem-quenia" class="form-label">Número de dias:</label>
+                                    <input type="number" id="dias-viagem-quenia" value="10" min="1" class="form-input w-full sm:w-1/2 p-2 border border-gray-300 rounded-md">
+                                </div>
+                                <div>
+                                    <label class="form-label">Interesses principais (selecione até 2):</label>
+                                    <div id="interesses-quenia" class="flex flex-wrap gap-2">
+                                        <button class="btn-interesse" data-interesse="Safári" aria-pressed="false">Safári</button>
+                                        <button class="btn-interesse" data-interesse="Vida Selvagem" aria-pressed="false">Vida Selvagem</button>
+                                        <button class="btn-interesse" data-interesse="Cultura Maasai" aria-pressed="false">Cultura Maasai</button>
+                                        <button class="btn-interesse" data-interesse="Natureza" aria-pressed="false">Natureza</button>
+                                        <button class="btn-interesse" data-interesse="Praias" aria-pressed="false">Praias</button>
+                                    </div>
+                                </div>
+                                <button id="btn-gerar-roteiro-quenia" data-country="Quénia" class="btn-primary text-sm">✨ Gerar Roteiro Sugerido</button>
+                            </div>
+                            <div id="roteiro-gerado-quenia" class="mt-4 p-4 bg-indigo-50 rounded-md border border-indigo-200 min-h-[100px]">
+                                <p class="text-gray-500 italic">Seu roteiro personalizado para o Quénia aparecerá aqui...</p>
+                            </div>
+                        </div>
+                        <button onclick="showHubContent('destinos-hub', 'destino-quenia-content')" class="btn-secondary">Voltar aos Destinos</button>
+                    </div>
+                    
+                    <div id="destino-africadosul-content" class="detail-content-item">
+                        <h2 class="text-3xl md:text-4xl font-bold text-blue-700 mb-8 text-center">África do Sul: Um Mundo em Um Só País</h2>
+                        <img src="img/6.jpg" alt="[Image of Vista da Table Mountain, Cidade do Cabo]" class="destination-image w-full h-auto object-cover" onerror="this.onerror=null;this.src='https://placehold.co/800x450/cccccc/ffffff?text=Imagem+Indisponível';">
+                        <p class="text-lg text-gray-700 leading-relaxed mb-5">Da icónica Table Mountain na Cidade do Cabo aos safáris no Parque Kruger e as praias da Garden Route, a África do Sul oferece uma diversidade incrível de experiências.</p>
+                        <div class="mt-6 pt-6 border-t border-gray-300">
+                            <h4 class="text-xl font-semibold text-indigo-700 my-3">✨ Planeie seu Roteiro na África do Sul com IA!</h4>
+                            <div id="roteiro-ia-controls-africadosul" class="space-y-3 mb-4">
+                                <div>
+                                    <label for="dias-viagem-africadosul" class="form-label">Número de dias:</label>
+                                    <input type="number" id="dias-viagem-africadosul" value="14" min="1" class="form-input w-full sm:w-1/2 p-2 border border-gray-300 rounded-md">
+                                </div>
+                                <div>
+                                    <label class="form-label">Interesses principais (selecione até 2):</label>
+                                    <div id="interesses-africadosul" class="flex flex-wrap gap-2">
+                                        <button class="btn-interesse" data-interesse="Safári" aria-pressed="false">Safári</button>
+                                        <button class="btn-interesse" data-interesse="Cidades" aria-pressed="false">Cidades</button>
+                                        <button class="btn-interesse" data-interesse="Natureza" aria-pressed="false">Natureza</button>
+                                        <button class="btn-interesse" data-interesse="Vinhos" aria-pressed="false">Vinhos</button>
+                                        <button class="btn-interesse" data-interesse="Praias" aria-pressed="false">Praias</button>
+                                    </div>
+                                </div>
+                                <button id="btn-gerar-roteiro-africadosul" data-country="África do Sul" class="btn-primary text-sm">✨ Gerar Roteiro Sugerido</button>
+                            </div>
+                            <div id="roteiro-gerado-africadosul" class="mt-4 p-4 bg-indigo-50 rounded-md border border-indigo-200 min-h-[100px]">
+                                <p class="text-gray-500 italic">Seu roteiro personalizado para a África do Sul aparecerá aqui...</p>
+                            </div>
+                        </div>
+                        <button onclick="showHubContent('destinos-hub', 'destino-africadosul-content')" class="btn-secondary">Voltar aos Destinos</button>
+                    </div>
+
+                    <div id="destino-peru-content" class="detail-content-item">
+                        <h2 class="text-3xl md:text-4xl font-bold text-blue-700 mb-8 text-center">Peru: No Coração do Império Inca</h2>
+                        <img src="img/7.jpg" alt="[Image of Ruínas de Machu Picchu nos Andes]" class="destination-image w-full h-auto object-cover" onerror="this.onerror=null;this.src='https://placehold.co/800x450/cccccc/ffffff?text=Imagem+Indisponível';">
+                        <p class="text-lg text-gray-700 leading-relaxed mb-5">Descubra a magia de Machu Picchu, explore o Vale Sagrado dos Incas e navegue pelo Lago Titicaca, o lago navegável mais alto do mundo.</p>
+                         <div class="mt-6 pt-6 border-t border-gray-300">
+                            <h4 class="text-xl font-semibold text-indigo-700 my-3">✨ Planeie seu Roteiro no Peru com IA!</h4>
+                            <div id="roteiro-ia-controls-peru" class="space-y-3 mb-4">
+                                <div> <label for="dias-viagem-peru" class="form-label">Número de dias:</label> <input type="number" id="dias-viagem-peru" value="10" min="1" class="form-input w-full sm:w-1/2 p-2 border border-gray-300 rounded-md"></div>
+                                <div> <label class="form-label">Interesses (até 2):</label> <div id="interesses-peru" class="flex flex-wrap gap-2"> <button class="btn-interesse" data-interesse="História Inca" aria-pressed="false">História Inca</button> <button class="btn-interesse" data-interesse="Trilhas" aria-pressed="false">Trilhas</button> <button class="btn-interesse" data-interesse="Cultura Andina" aria-pressed="false">Cultura Andina</button> <button class="btn-interesse" data-interesse="Gastronomia" aria-pressed="false">Gastronomia</button> </div> </div>
+                                <button id="btn-gerar-roteiro-peru" data-country="Peru" class="btn-primary text-sm">✨ Gerar Roteiro Sugerido</button>
+                            </div>
+                            <div id="roteiro-gerado-peru" class="mt-4 p-4 bg-indigo-50 rounded-md border border-indigo-200 min-h-[100px]"> <p class="text-gray-500 italic">Seu roteiro personalizado para o Peru aparecerá aqui...</p> </div>
+                        </div>
+                        <button onclick="showHubContent('destinos-hub', 'destino-peru-content')" class="btn-secondary">Voltar aos Destinos</button>
+                    </div>
+                    <div id="destino-costarica-content" class="detail-content-item">
+                        <h2 class="text-3xl md:text-4xl font-bold text-blue-700 mb-8 text-center">Costa Rica: Pura Vida na Natureza</h2>
+                        <img src="img/8.jpg" alt="[Image of Floresta tropical exuberante na Costa Rica]" class="destination-image w-full h-auto object-cover" onerror="this.onerror=null;this.src='https://placehold.co/800x450/cccccc/ffffff?text=Imagem+Indisponível';">
+                        <p class="text-lg text-gray-700 leading-relaxed mb-5">Aventure-se por florestas tropicais exuberantes, vulcões ativos, tirolesas emocionantes e praias deslumbrantes. Um paraíso para ecoturismo.</p>
+                        <div class="mt-6 pt-6 border-t border-gray-300">
+                            <h4 class="text-xl font-semibold text-indigo-700 my-3">✨ Planeie seu Roteiro na Costa Rica com IA!</h4>
+                            <div id="roteiro-ia-controls-costarica" class="space-y-3 mb-4">
+                                <div> <label for="dias-viagem-costarica" class="form-label">Número de dias:</label> <input type="number" id="dias-viagem-costarica" value="12" min="1" class="form-input w-full sm:w-1/2 p-2 border border-gray-300 rounded-md"></div>
+                                <div> <label class="form-label">Interesses (até 2):</label> <div id="interesses-costarica" class="flex flex-wrap gap-2"> <button class="btn-interesse" data-interesse="Ecoturismo" aria-pressed="false">Ecoturismo</button> <button class="btn-interesse" data-interesse="Aventura" aria-pressed="false">Aventura</button> <button class="btn-interesse" data-interesse="Praias" aria-pressed="false">Praias</button> <button class="btn-interesse" data-interesse="Vida Selvagem" aria-pressed="false">Vida Selvagem</button> </div> </div>
+                                <button id="btn-gerar-roteiro-costarica" data-country="Costa Rica" class="btn-primary text-sm">✨ Gerar Roteiro Sugerido</button>
+                            </div>
+                            <div id="roteiro-gerado-costarica" class="mt-4 p-4 bg-indigo-50 rounded-md border border-indigo-200 min-h-[100px]"> <p class="text-gray-500 italic">Seu roteiro personalizado para a Costa Rica aparecerá aqui...</p> </div>
+                        </div>
+                        <button onclick="showHubContent('destinos-hub', 'destino-costarica-content')" class="btn-secondary">Voltar aos Destinos</button>
+                    </div>
+                    <div id="destino-brasil-content" class="detail-content-item">
+                        <h2 class="text-3xl md:text-4xl font-bold text-blue-700 mb-8 text-center">Brasil: Diversidade Exótica</h2>
+                        <img src="img/9.jpg" alt="[Image of Dunas e lagoas dos Lençóis Maranhenses]" class="destination-image w-full h-auto object-cover" onerror="this.onerror=null;this.src='https://placehold.co/800x450/cccccc/ffffff?text=Imagem+Indisponível';">
+                        <p class="text-lg text-gray-700 leading-relaxed mb-5">Explore as dunas e lagoas dos Lençóis Maranhenses, as cachoeiras imponentes da Chapada Diamantina e a natureza selvagem e intocada do Jalapão.</p>
+                        <div class="mt-6 pt-6 border-t border-gray-300">
+                            <h4 class="text-xl font-semibold text-indigo-700 my-3">✨ Planeie seu Roteiro no Brasil com IA!</h4>
+                            <div id="roteiro-ia-controls-brasil" class="space-y-3 mb-4">
+                                <div> <label for="dias-viagem-brasil" class="form-label">Número de dias:</label> <input type="number" id="dias-viagem-brasil" value="15" min="1" class="form-input w-full sm:w-1/2 p-2 border border-gray-300 rounded-md"></div>
+                                <div> <label class="form-label">Interesses (até 2):</label> <div id="interesses-brasil" class="flex flex-wrap gap-2"> <button class="btn-interesse" data-interesse="Natureza Exuberante" aria-pressed="false">Natureza Exuberante</button> <button class="btn-interesse" data-interesse="Praias" aria-pressed="false">Praias</button> <button class="btn-interesse" data-interesse="Cultura" aria-pressed="false">Cultura</button> <button class="btn-interesse" data-interesse="Aventura" aria-pressed="false">Aventura</button> </div> </div>
+                                <button id="btn-gerar-roteiro-brasil" data-country="Brasil" class="btn-primary text-sm">✨ Gerar Roteiro Sugerido</button>
+                            </div>
+                            <div id="roteiro-gerado-brasil" class="mt-4 p-4 bg-indigo-50 rounded-md border border-indigo-200 min-h-[100px]"> <p class="text-gray-500 italic">Seu roteiro personalizado para o Brasil aparecerá aqui...</p> </div>
+                        </div>
+                        <button onclick="showHubContent('destinos-hub', 'destino-brasil-content')" class="btn-secondary">Voltar aos Destinos</button>
+                    </div>
+                    <div id="destino-tailandia-content" class="detail-content-item">
+                        <h2 class="text-3xl md:text-4xl font-bold text-blue-700 mb-8 text-center">Tailândia: Templos e Praias Paradisíacas</h2>
+                         <img src="img/10.jpg" alt="[Image of Praia com barcos longtail nas Ilhas Phi Phi]" class="destination-image w-full h-auto object-cover" onerror="this.onerror=null;this.src='https://placehold.co/800x450/cccccc/ffffff?text=Imagem+Indisponível';">
+                        <p class="text-lg text-gray-700 leading-relaxed mb-5">Relaxe nas águas cristalinas das Phi Phi Islands, explore os templos dourados de Chiang Mai e maravilhe-se com a arquitetura única do Templo Branco (Wat Rong Khun).</p>
+                        <div class="mt-6 pt-6 border-t border-gray-300">
+                            <h4 class="text-xl font-semibold text-indigo-700 my-3">✨ Planeie seu Roteiro na Tailândia com IA!</h4>
+                            <div id="roteiro-ia-controls-tailandia" class="space-y-3 mb-4">
+                                <div> <label for="dias-viagem-tailandia" class="form-label">Número de dias:</label> <input type="number" id="dias-viagem-tailandia" value="14" min="1" class="form-input w-full sm:w-1/2 p-2 border border-gray-300 rounded-md"></div>
+                                <div> <label class="form-label">Interesses (até 2):</label> <div id="interesses-tailandia" class="flex flex-wrap gap-2"> <button class="btn-interesse" data-interesse="Praias" aria-pressed="false">Praias</button> <button class="btn-interesse" data-interesse="Templos" aria-pressed="false">Templos</button> <button class="btn-interesse" data-interesse="Cultura" aria-pressed="false">Cultura</button> <button class="btn-interesse" data-interesse="Gastronomia" aria-pressed="false">Gastronomia</button> </div> </div>
+                                <button id="btn-gerar-roteiro-tailandia" data-country="Tailândia" class="btn-primary text-sm">✨ Gerar Roteiro Sugerido</button>
+                            </div>
+                            <div id="roteiro-gerado-tailandia" class="mt-4 p-4 bg-indigo-50 rounded-md border border-indigo-200 min-h-[100px]"> <p class="text-gray-500 italic">Seu roteiro personalizado para a Tailândia aparecerá aqui...</p> </div>
+                        </div>
+                        <button onclick="showHubContent('destinos-hub', 'destino-tailandia-content')" class="btn-secondary">Voltar aos Destinos</button>
+                    </div>
+                     <div id="destino-vietna-content" class="detail-content-item">
+                        <h2 class="text-3xl md:text-4xl font-bold text-blue-700 mb-8 text-center">Vietname: Paisagens e História</h2>
+                        <img src="img/11.jpg" alt="[Image of Formações cársticas na Baía de Ha Long]" class="destination-image w-full h-auto object-cover" onerror="this.onerror=null;this.src='https://placehold.co/800x450/cccccc/ffffff?text=Imagem+Indisponível';">
+                        <p class="text-lg text-gray-700 leading-relaxed mb-5">Navegue pelas formações cársticas da Baía de Ha Long, caminhe pelos terraços de arroz verdejantes de Sapa e encante-se com a atmosfera histórica da cidade portuária de Hoi An.</p>
+                        <div class="mt-6 pt-6 border-t border-gray-300">
+                             <h4 class="text-xl font-semibold text-indigo-700 my-3">✨ Planeie seu Roteiro no Vietname com IA!</h4>
+                             <div id="roteiro-ia-controls-vietna" class="space-y-3 mb-4">
+                                <div> <label for="dias-viagem-vietna" class="form-label">Número de dias:</label> <input type="number" id="dias-viagem-vietna" value="12" min="1" class="form-input w-full sm:w-1/2 p-2 border border-gray-300 rounded-md"></div>
+                                <div> <label class="form-label">Interesses (até 2):</label> <div id="interesses-vietna" class="flex flex-wrap gap-2"> <button class="btn-interesse" data-interesse="Paisagens Naturais" aria-pressed="false">Paisagens Naturais</button> <button class="btn-interesse" data-interesse="História" aria-pressed="false">História</button> <button class="btn-interesse" data-interesse="Cultura" aria-pressed="false">Cultura</button> <button class="btn-interesse" data-interesse="Gastronomia de Rua" aria-pressed="false">Gastronomia de Rua</button> </div> </div>
+                                <button id="btn-gerar-roteiro-vietna" data-country="Vietname" class="btn-primary text-sm">✨ Gerar Roteiro Sugerido</button>
+                            </div>
+                            <div id="roteiro-gerado-vietna" class="mt-4 p-4 bg-indigo-50 rounded-md border border-indigo-200 min-h-[100px]"> <p class="text-gray-500 italic">Seu roteiro personalizado para o Vietname aparecerá aqui...</p> </div>
+                        </div>
+                        <button onclick="showHubContent('destinos-hub', 'destino-vietna-content')" class="btn-secondary">Voltar aos Destinos</button>
+                    </div>
+                    <div id="destino-mongolia-content" class="detail-content-item">
+                        <h2 class="text-3xl md:text-4xl font-bold text-blue-700 mb-8 text-center">Mongólia: Vastidão e Tradição Nómada</h2>
+                        <img src="img/12.jpg" alt="[Image of Cavaleiro mongol no Deserto de Gobi]" class="destination-image w-full h-auto object-cover" onerror="this.onerror=null;this.src='https://placehold.co/800x450/cccccc/ffffff?text=Imagem+Indisponível';">
+                        <p class="text-lg text-gray-700 leading-relaxed mb-5">Aventure-se pela imensidão do Deserto de Gobi, contemple a beleza serena do Lago Khövsgöl e vivencie a cultura equestre no vibrante Festival Naadam.</p>
+                        <div class="mt-6 pt-6 border-t border-gray-300">
+                            <h4 class="text-xl font-semibold text-indigo-700 my-3">✨ Planeie seu Roteiro na Mongólia com IA!</h4>
+                             <div id="roteiro-ia-controls-mongolia" class="space-y-3 mb-4">
+                                <div> <label for="dias-viagem-mongolia" class="form-label">Número de dias:</label> <input type="number" id="dias-viagem-mongolia" value="10" min="1" class="form-input w-full sm:w-1/2 p-2 border border-gray-300 rounded-md"></div>
+                                <div> <label class="form-label">Interesses (até 2):</label> <div id="interesses-mongolia" class="flex flex-wrap gap-2"> <button class="btn-interesse" data-interesse="Cultura Nómada" aria-pressed="false">Cultura Nómada</button> <button class="btn-interesse" data-interesse="Paisagens Desérticas" aria-pressed="false">Paisagens Desérticas</button> <button class="btn-interesse" data-interesse="Aventura" aria-pressed="false">Aventura</button> <button class="btn-interesse" data-interesse="Natureza Selvagem" aria-pressed="false">Natureza Selvagem</button> </div> </div>
+                                <button id="btn-gerar-roteiro-mongolia" data-country="Mongólia" class="btn-primary text-sm">✨ Gerar Roteiro Sugerido</button>
+                            </div>
+                            <div id="roteiro-gerado-mongolia" class="mt-4 p-4 bg-indigo-50 rounded-md border border-indigo-200 min-h-[100px]"> <p class="text-gray-500 italic">Seu roteiro personalizado para a Mongólia aparecerá aqui...</p> </div>
+                        </div>
+                        <button onclick="showHubContent('destinos-hub', 'destino-mongolia-content')" class="btn-secondary">Voltar aos Destinos</button>
+                    </div>
+                    <div id="destino-islandia-content" class="detail-content-item">
+                        <h2 class="text-3xl md:text-4xl font-bold text-blue-700 mb-8 text-center">Islândia: Terra do Gelo e Fogo</h2>
+                        <img src="img/13.jpg" alt="[Image of Aurora Boreal sobre paisagem islandesa]" class="destination-image w-full h-auto object-cover" onerror="this.onerror=null;this.src='https://placehold.co/800x450/cccccc/ffffff?text=Imagem+Indisponível';">
+                        <p class="text-lg text-gray-700 leading-relaxed mb-5">Relaxe nas águas termais da Lagoa Azul, explore as maravilhas geológicas do Círculo Dourado e maravilhe-se com glaciares imponentes e a dança da Aurora Boreal.</p>
+                        <div class="mt-6 pt-6 border-t border-gray-300">
+                            <h4 class="text-xl font-semibold text-indigo-700 my-3">✨ Planeie seu Roteiro na Islândia com IA!</h4>
+                            <div id="roteiro-ia-controls-islandia" class="space-y-3 mb-4">
+                                <div> <label for="dias-viagem-islandia" class="form-label">Número de dias:</label> <input type="number" id="dias-viagem-islandia" value="7" min="1" class="form-input w-full sm:w-1/2 p-2 border border-gray-300 rounded-md"></div>
+                                <div> <label class="form-label">Interesses (até 2):</label> <div id="interesses-islandia" class="flex flex-wrap gap-2"> <button class="btn-interesse" data-interesse="Natureza" aria-pressed="false">Natureza</button> <button class="btn-interesse" data-interesse="Aurora Boreal" aria-pressed="false">Aurora Boreal</button> <button class="btn-interesse" data-interesse="Geotermal" aria-pressed="false">Geotermal</button> <button class="btn-interesse" data-interesse="Aventura" aria-pressed="false">Aventura</button> </div> </div>
+                                <button id="btn-gerar-roteiro-islandia" data-country="Islândia" class="btn-primary text-sm">✨ Gerar Roteiro Sugerido</button>
+                            </div>
+                            <div id="roteiro-gerado-islandia" class="mt-4 p-4 bg-indigo-50 rounded-md border border-indigo-200 min-h-[100px]"> <p class="text-gray-500 italic">Seu roteiro personalizado para a Islândia aparecerá aqui...</p> </div>
+                        </div>
+                        <button onclick="showHubContent('destinos-hub', 'destino-islandia-content')" class="btn-secondary">Voltar aos Destinos</button>
+                    </div>
+                    <div id="destino-noruega-content" class="detail-content-item">
+                        <h2 class="text-3xl md:text-4xl font-bold text-blue-700 mb-8 text-center">Noruega: Fiordes e Luzes do Norte</h2>
+                        <img src="img/14.jpg" alt="[Image of Fiorde de Geiranger na Noruega]" class="destination-image w-full h-auto object-cover" onerror="this.onerror=null;this.src='https://placehold.co/800x450/cccccc/ffffff?text=Imagem+Indisponível';">
+                        <p class="text-lg text-gray-700 leading-relaxed mb-5">Navegue pelos majestosos Fiordes de Geiranger, cace a Aurora Boreal na cidade ártica de Tromsø e contemple a imensidão do Oceano Ártico no Cabo Norte.</p>
+                        <div class="mt-6 pt-6 border-t border-gray-300">
+                            <h4 class="text-xl font-semibold text-indigo-700 my-3">✨ Planeie seu Roteiro na Noruega com IA!</h4>
+                            <div id="roteiro-ia-controls-noruega" class="space-y-3 mb-4">
+                                <div> <label for="dias-viagem-noruega" class="form-label">Número de dias:</label> <input type="number" id="dias-viagem-noruega" value="10" min="1" class="form-input w-full sm:w-1/2 p-2 border border-gray-300 rounded-md"></div>
+                                <div> <label class="form-label">Interesses (até 2):</label> <div id="interesses-noruega" class="flex flex-wrap gap-2"> <button class="btn-interesse" data-interesse="Fiordes" aria-pressed="false">Fiordes</button> <button class="btn-interesse" data-interesse="Aurora Boreal" aria-pressed="false">Aurora Boreal</button> <button class="btn-interesse" data-interesse="Natureza" aria-pressed="false">Natureza</button> <button class="btn-interesse" data-interesse="Cidades Costeiras" aria-pressed="false">Cidades Costeiras</button> </div> </div>
+                                <button id="btn-gerar-roteiro-noruega" data-country="Noruega" class="btn-primary text-sm">✨ Gerar Roteiro Sugerido</button>
+                            </div>
+                            <div id="roteiro-gerado-noruega" class="mt-4 p-4 bg-indigo-50 rounded-md border border-indigo-200 min-h-[100px]"> <p class="text-gray-500 italic">Seu roteiro personalizado para a Noruega aparecerá aqui...</p> </div>
+                        </div>
+                        <button onclick="showHubContent('destinos-hub', 'destino-noruega-content')" class="btn-secondary">Voltar aos Destinos</button>
+                    </div>
+                    <div id="destino-montenegro-content" class="detail-content-item">
+                        <h2 class="text-3xl md:text-4xl font-bold text-blue-700 mb-8 text-center">Montenegro: Joia do Adriático</h2>
+                        <img src="img/15.jpg" alt="[Image of Vista da Baía de Kotor, Montenegro]" class="destination-image w-full h-auto object-cover" onerror="this.onerror=null;this.src='https://placehold.co/800x450/cccccc/ffffff?text=Imagem+Indisponível';">
+                        <p class="text-lg text-gray-700 leading-relaxed mb-5">Descubra a beleza medieval da Baía de Kotor, Património Mundial da UNESCO, aventure-se pelas montanhas do Parque Nacional Durmitor e relaxe nas praias charmosas como Sveti Stefan.</p>
+                        <div class="mt-6 pt-6 border-t border-gray-300">
+                            <h4 class="text-xl font-semibold text-indigo-700 my-3">✨ Planeie seu Roteiro em Montenegro com IA!</h4>
+                            <div id="roteiro-ia-controls-montenegro" class="space-y-3 mb-4">
+                                <div> <label for="dias-viagem-montenegro" class="form-label">Número de dias:</label> <input type="number" id="dias-viagem-montenegro" value="7" min="1" class="form-input w-full sm:w-1/2 p-2 border border-gray-300 rounded-md"></div>
+                                <div> <label class="form-label">Interesses (até 2):</label> <div id="interesses-montenegro" class="flex flex-wrap gap-2"> <button class="btn-interesse" data-interesse="História" aria-pressed="false">História</button> <button class="btn-interesse" data-interesse="Praias" aria-pressed="false">Praias</button> <button class="btn-interesse" data-interesse="Natureza" aria-pressed="false">Natureza</button> <button class="btn-interesse" data-interesse="Montanhas" aria-pressed="false">Montanhas</button> </div> </div>
+                                <button id="btn-gerar-roteiro-montenegro" data-country="Montenegro" class="btn-primary text-sm">✨ Gerar Roteiro Sugerido</button>
+                            </div>
+                            <div id="roteiro-gerado-montenegro" class="mt-4 p-4 bg-indigo-50 rounded-md border border-indigo-200 min-h-[100px]"> <p class="text-gray-500 italic">Seu roteiro personalizado para Montenegro aparecerá aqui...</p> </div>
+                        </div>
+                        <button onclick="showHubContent('destinos-hub', 'destino-montenegro-content')" class="btn-secondary">Voltar aos Destinos</button>
+                    </div>
+                    <div id="destino-novazelandia-content" class="detail-content-item">
+                        <h2 class="text-3xl md:text-4xl font-bold text-blue-700 mb-8 text-center">Nova Zelândia: Paisagens Épicas</h2>
+                        <img src="img/16.jpg" alt="[Image of Paisagem montanhosa de Milford Sound]" class="destination-image w-full h-auto object-cover" onerror="this.onerror=null;this.src='https://placehold.co/800x450/cccccc/ffffff?text=Imagem+Indisponível';">
+                        <p class="text-lg text-gray-700 leading-relaxed mb-5">Explore as paisagens vulcânicas do Parque Nacional Tongariro, navegue pelas águas serenas de Milford Sound e conheça a rica cultura Maori na geotérmica Rotorua.</p>
+                         <div class="mt-6 pt-6 border-t border-gray-300">
+                            <h4 class="text-xl font-semibold text-indigo-700 my-3">✨ Planeie seu Roteiro na Nova Zelândia com IA!</h4>
+                            <div id="roteiro-ia-controls-novazelandia" class="space-y-3 mb-4">
+                                <div> <label for="dias-viagem-novazelandia" class="form-label">Número de dias:</label> <input type="number" id="dias-viagem-novazelandia" value="14" min="1" class="form-input w-full sm:w-1/2 p-2 border border-gray-300 rounded-md"></div>
+                                <div> <label class="form-label">Interesses (até 2):</label> <div id="interesses-novazelandia" class="flex flex-wrap gap-2"> <button class="btn-interesse" data-interesse="Aventura" aria-pressed="false">Aventura</button> <button class="btn-interesse" data-interesse="Natureza" aria-pressed="false">Natureza</button> <button class="btn-interesse" data-interesse="Cultura Maori" aria-pressed="false">Cultura Maori</button> <button class="btn-interesse" data-interesse="Road Trip" aria-pressed="false">Road Trip</button> </div> </div>
+                                <button id="btn-gerar-roteiro-novazelandia" data-country="Nova Zelândia" class="btn-primary text-sm">✨ Gerar Roteiro Sugerido</button>
+                            </div>
+                            <div id="roteiro-gerado-novazelandia" class="mt-4 p-4 bg-indigo-50 rounded-md border border-indigo-200 min-h-[100px]"> <p class="text-gray-500 italic">Seu roteiro personalizado para a Nova Zelândia aparecerá aqui...</p> </div>
+                        </div>
+                        <button onclick="showHubContent('destinos-hub', 'destino-novazelandia-content')" class="btn-secondary">Voltar aos Destinos</button>
+                    </div>
+                    <div id="destino-papua-content" class="detail-content-item">
+                        <h2 class="text-3xl md:text-4xl font-bold text-blue-700 mb-8 text-center">Papua-Nova Guiné: Aventura e Cultura</h2>
+                        <img src="img/17.jpg" alt="[Image of Membros de tribo em festival em Goroka]" class="destination-image w-full h-auto object-cover" onerror="this.onerror=null;this.src='https://placehold.co/800x450/cccccc/ffffff?text=Imagem+Indisponível';">
+                        <p class="text-lg text-gray-700 leading-relaxed mb-5">Escale o imponente Monte Wilhelm, mergulhe nos recifes intocados do Tufi Dive Resort e testemunhe as tradições ancestrais das tribos de Goroka em seus festivais coloridos.</p>
+                        <div class="mt-6 pt-6 border-t border-gray-300">
+                            <h4 class="text-xl font-semibold text-indigo-700 my-3">✨ Planeie seu Roteiro em Papua-Nova Guiné com IA!</h4>
+                            <div id="roteiro-ia-controls-papua" class="space-y-3 mb-4">
+                                <div> <label for="dias-viagem-papua" class="form-label">Número de dias:</label> <input type="number" id="dias-viagem-papua" value="10" min="1" class="form-input w-full sm:w-1/2 p-2 border border-gray-300 rounded-md"></div>
+                                <div> <label class="form-label">Interesses (até 2):</label> <div id="interesses-papua" class="flex flex-wrap gap-2"> <button class="btn-interesse" data-interesse="Cultura Tribal" aria-pressed="false">Cultura Tribal</button> <button class="btn-interesse" data-interesse="Mergulho" aria-pressed="false">Mergulho</button> <button class="btn-interesse" data-interesse="Natureza Intocada" aria-pressed="false">Natureza Intocada</button> <button class="btn-interesse" data-interesse="Aventura" aria-pressed="false">Aventura</button> </div> </div>
+                                <button id="btn-gerar-roteiro-papua" data-country="Papua-Nova Guiné" class="btn-primary text-sm">✨ Gerar Roteiro Sugerido</button>
+                            </div>
+                            <div id="roteiro-gerado-papua" class="mt-4 p-4 bg-indigo-50 rounded-md border border-indigo-200 min-h-[100px]"> <p class="text-gray-500 italic">Seu roteiro personalizado para Papua-Nova Guiné aparecerá aqui...</p> </div>
+                        </div>
+                        <button onclick="showHubContent('destinos-hub', 'destino-papua-content')" class="btn-secondary">Voltar aos Destinos</button>
+                    </div>
+                    <div id="destino-fiji-content" class="detail-content-item">
+                        <h2 class="text-3xl md:text-4xl font-bold text-blue-700 mb-8 text-center">Fiji: Paraíso Tropical</h2>
+                        <img src="img/18.jpg" alt="[Image of Praia de areia branca nas Ilhas Yasawa]" class="destination-image w-full h-auto object-cover" onerror="this.onerror=null;this.src='https://placehold.co/800x450/cccccc/ffffff?text=Imagem+Indisponível';">
+                        <p class="text-lg text-gray-700 leading-relaxed mb-5">Relaxe nas praias de areia branca das Ilhas Yasawa, explore a cultura local em Nadi e aproveite a beleza natural e os resorts da Coral Coast. "Bula!"</p>
+                        <div class="mt-6 pt-6 border-t border-gray-300">
+                            <h4 class="text-xl font-semibold text-indigo-700 my-3">✨ Planeie seu Roteiro em Fiji com IA!</h4>
+                            <div id="roteiro-ia-controls-fiji" class="space-y-3 mb-4">
+                                <div> <label for="dias-viagem-fiji" class="form-label">Número de dias:</label> <input type="number" id="dias-viagem-fiji" value="7" min="1" class="form-input w-full sm:w-1/2 p-2 border border-gray-300 rounded-md"></div>
+                                <div> <label class="form-label">Interesses (até 2):</label> <div id="interesses-fiji" class="flex flex-wrap gap-2"> <button class="btn-interesse" data-interesse="Praias" aria-pressed="false">Praias</button> <button class="btn-interesse" data-interesse="Mergulho" aria-pressed="false">Mergulho</button> <button class="btn-interesse" data-interesse="Relaxamento" aria-pressed="false">Relaxamento</button> <button class="btn-interesse" data-interesse="Cultura Fijiana" aria-pressed="false">Cultura Fijiana</button> </div> </div>
+                                <button id="btn-gerar-roteiro-fiji" data-country="Fiji" class="btn-primary text-sm">✨ Gerar Roteiro Sugerido</button>
+                            </div>
+                            <div id="roteiro-gerado-fiji" class="mt-4 p-4 bg-indigo-50 rounded-md border border-indigo-200 min-h-[100px]"> <p class="text-gray-500 italic">Seu roteiro personalizado para Fiji aparecerá aqui...</p> </div>
+                        </div>
+                        <button onclick="showHubContent('destinos-hub', 'destino-fiji-content')" class="btn-secondary">Voltar aos Destinos</button>
+                    </div>
+                    <div id="destino-antartida-content" class="detail-content-item">
+                        <h2 class="text-3xl md:text-4xl font-bold text-blue-700 mb-8 text-center">Antártida: O Continente Gelado</h2>
+                        <img src="img/19.jpg" alt="[Image of Grupo de pinguins em iceberg na Antártida]" class="destination-image w-full h-auto object-cover" onerror="this.onerror=null;this.src='https://placehold.co/800x450/cccccc/ffffff?text=Imagem+Indisponível';">
+                        <p class="text-lg text-gray-700 leading-relaxed mb-5">Embarque em uma expedição inesquecível ao continente mais remoto e intocado. Visite a Estação Palmer, explore a caldeira vulcânica da Ilha Deception e observe a incrível vida selvagem, incluindo diversas espécies de pinguins, focas e baleias.</p>
+                        <div class="mt-6 pt-6 border-t border-gray-300">
+                             <h4 class="text-xl font-semibold text-indigo-700 my-3">✨ Planeie seu Roteiro na Antártida com IA!</h4>
+                             <div id="roteiro-ia-controls-antartida" class="space-y-3 mb-4">
+                                <div> <label for="dias-viagem-antartida" class="form-label">Número de dias (cruzeiro):</label> <input type="number" id="dias-viagem-antartida" value="12" min="1" class="form-input w-full sm:w-1/2 p-2 border border-gray-300 rounded-md"></div>
+                                <div> <label class="form-label">Interesses (até 2):</label> <div id="interesses-antartida" class="flex flex-wrap gap-2"> <button class="btn-interesse" data-interesse="Vida Selvagem" aria-pressed="false">Vida Selvagem</button> <button class="btn-interesse" data-interesse="Paisagens Glaciais" aria-pressed="false">Paisagens Glaciais</button> <button class="btn-interesse" data-interesse="Fotografia" aria-pressed="false">Fotografia</button> <button class="btn-interesse" data-interesse="Expedição Científica" aria-pressed="false">Expedição Científica</button> </div> </div>
+                                <button id="btn-gerar-roteiro-antartida" data-country="Antártida" class="btn-primary text-sm">✨ Gerar Roteiro Sugerido</button>
+                            </div>
+                            <div id="roteiro-gerado-antartida" class="mt-4 p-4 bg-indigo-50 rounded-md border border-indigo-200 min-h-[100px]"> <p class="text-gray-500 italic">Seu roteiro personalizado para a Antártida aparecerá aqui...</p> </div>
+                        </div>
+                        <button onclick="showHubContent('destinos-hub', 'destino-antartida-content')" class="btn-secondary">Voltar aos Destinos</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="dicas-hub" aria-labelledby="dicas-heading">
+                <div class="content-card p-8 md:p-10">
+                    <div class="hub-content"> 
+                        <h2 id="dicas-heading" class="text-4xl md:text-5xl font-bold text-blue-700 mb-10 text-center">💡 Dicas de Viagem por Continente</h2>
+                        <p class="text-lg text-gray-700 leading-relaxed mb-12 text-center max-w-4xl mx-auto">
+                            Planeie sua viagem com inteligência! Encontre dicas valiosas para economizar e aproveitar ao máximo sua aventura em cada continente. Clique num continente para ver mais detalhes e ferramentas de IA!
+                        </p>
+                        
+                        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-10 continent-section-grid">
+                            <div class="continent-section" role="button" tabindex="0" onclick="showDetailContent('dicas-hub', 'dica-africa-content')" aria-label="Ver mais dicas para África">
+                                <h3>✈️ África</h3> 
+                                <p class="tip-item">Use transporte público como "matatus" ou "dala-dalas" nas cidades grandes (verifique a segurança local) e compre frutas e refeições em mercados locais para economizar e experimentar a culinária autêntica.</p>
+                            </div>
+                            <div class="continent-section" role="button" tabindex="0" onclick="showDetailContent('dicas-hub', 'dica-america-content')" aria-label="Ver mais dicas para América">
+                                <h3>✈️ América</h3> 
+                                <p class="tip-item">Prefira passagens aéreas e hospedagem em baixa temporada. Use aplicativos de carona compartilhada como BlaBlaCar em alguns países ou ônibus de longa distância que costumam ser mais acessíveis.</p>
+                            </div>
+                            <div class="continent-section" role="button" tabindex="0" onclick="showDetailContent('dicas-hub', 'dica-asia-content')" aria-label="Ver mais dicas para Ásia">
+                                <h3>✈️ Ásia</h3> 
+                                <p class="tip-item">Compre um chip de celular local assim que chegar para dados móveis baratos. Utilize a extensa rede de comboios e autocarros para viagens longas, que são mais económicos e cénicos que táxis ou voos curtos.</p>
+                            </div>
+                            <div class="continent-section" role="button" tabindex="0" onclick="showDetailContent('dicas-hub', 'dica-europa-content')" aria-label="Ver mais dicas para Europa">
+                                <h3>✈️ Europa</h3> 
+                                <p class="tip-item">Viaje de comboio com passes como Eurail ou Interrail se planeia visitar múltiplos países. Considere ficar em hostels bem avaliados ou usar plataformas como Couchsurfing para acomodação gratuita e intercâmbio cultural.</p>
+                            </div>
+                            <div class="continent-section" role="button" tabindex="0" onclick="showDetailContent('dicas-hub', 'dica-oceania-content')" aria-label="Ver mais dicas para Oceânia">
+                                <h3>✈️ Oceânia</h3> 
+                                <p class="tip-item">Para economizar na Austrália e Nova Zelândia, considere trabalhar como voluntário em quintas (WWOOF), alugar uma campervan com cozinha para usar campings gratuitos ou de baixo custo e cozinhar suas próprias refeições.</p>
+                            </div>
+                            <div class="continent-section" role="button" tabindex="0" onclick="showDetailContent('dicas-hub', 'dica-antartida-content')" aria-label="Ver mais dicas para Antártida">
+                                <h3>✈️ Antártida</h3> 
+                                <p class="tip-item">Procure por promoções em cruzeiros de expedição ou científicos, especialmente de última hora em Ushuaia. Leve seus próprios snacks e bebidas não alcoólicas (se permitido pelo navio) e alugue ou compre equipamentos essenciais antes da viagem para evitar preços inflacionados.</p>
+                            </div>
+                        </div>
+                        
+                        <p class="text-md text-gray-600 leading-relaxed mt-10 text-center max-w-3xl mx-auto">
+                            Além das dicas continentais, não deixe de conferir nossas <span role="button" tabindex="0" onclick="showDetailContent('dicas-hub', 'dicas-gerais-content')" class="tip-link text-blue-600 hover:underline" aria-label="Ver dicas gerais de planeamento, bagagem e segurança">dicas gerais de planeamento, bagagem e segurança</span> para qualquer destino!
+                        </p>
+                    </div>
+                    
+                    <div id="dica-africa-content" class="detail-content-item">
+                        <h2 class="text-3xl md:text-4xl font-bold text-blue-700 mb-8 text-center">Dicas Detalhadas para África</h2>
+                        <p class="text-lg text-gray-700 leading-relaxed mb-5">Aqui encontrará informações mais aprofundadas e ferramentas de IA para a sua viagem a África.</p>
+                        <p class="text-lg text-gray-700 leading-relaxed mb-5">
+                            <span class="tip-item">Use transporte público como "matatus" ou "dala-dalas" nas cidades grandes (verifique a segurança local) e compre frutas e refeições em mercados locais para economizar e experimentar a culinária autêntica.</span>
+                        </p>
+                        <div class="mt-6 pt-6 border-t border-gray-300">
+                            <h4 class="text-xl font-semibold text-indigo-700 my-3">✨ Curiosidades e Factos Interessantes sobre África</h4>
+                            <button id="btn-curiosidades-africa" data-continent="África" class="btn-primary text-sm mb-4">✨ Gerar Curiosidades</button>
+                            <div id="curiosidades-geradas-africa" class="mt-2 p-4 bg-purple-50 rounded-md border border-purple-200 min-h-[50px]">
+                                <p class="text-gray-500 italic">Curiosidades sobre África aparecerão aqui...</p>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-6 border-t border-gray-300">
+                            <h4 class="text-xl font-semibold text-indigo-700 my-3">✨ Frases Essenciais e Etiqueta Cultural para África</h4>
+                            <button id="btn-frases-africa" data-continent="África" class="btn-primary text-sm mb-4">✨ Gerar Frases e Dicas</button>
+                            <div id="frases-geradas-africa" class="mt-2 p-4 bg-green-50 rounded-md border border-green-200 min-h-[50px]">
+                                <p class="text-gray-500 italic">Frases e dicas de etiqueta para África aparecerão aqui...</p>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-6 border-t border-gray-300">
+                            <h4 class="text-xl font-semibold text-indigo-700 my-3">✨ Sugestões de Pratos Típicos de África</h4>
+                            <button id="btn-pratos-africa" data-continent="África" class="btn-primary text-sm mb-4">✨ Gerar Sugestões de Pratos</button>
+                            <div id="pratos-gerados-africa" class="mt-2 p-4 bg-orange-50 rounded-md border border-orange-200 min-h-[50px]">
+                                <p class="text-gray-500 italic">Sugestões de pratos típicos de África aparecerão aqui...</p>
+                            </div>
+                        </div>
+                        <button onclick="showHubContent('dicas-hub', 'dica-africa-content')" class="btn-secondary">Voltar às Dicas</button>
+                    </div>
+
+                    <div id="dica-america-content" class="detail-content-item">
+                        <h2 class="text-3xl md:text-4xl font-bold text-blue-700 mb-8 text-center">Dicas Detalhadas para América</h2>
+                        <p class="text-lg text-gray-700 leading-relaxed mb-5">Aqui encontrará informações mais aprofundadas e ferramentas de IA para a sua viagem à América.</p>
+                        <p class="text-lg text-gray-700 leading-relaxed mb-5">
+                            <span class="tip-item">Prefira passagens aéreas e hospedagem em baixa temporada. Use aplicativos de carona compartilhada como BlaBlaCar em alguns países ou ônibus de longa distância que costumam ser mais acessíveis.</span>
+                        </p>
+                        <div class="mt-6 pt-6 border-t border-gray-300">
+                            <h4 class="text-xl font-semibold text-indigo-700 my-3">✨ Curiosidades e Factos Interessantes sobre América</h4>
+                            <button id="btn-curiosidades-america" data-continent="América" class="btn-primary text-sm mb-4">✨ Gerar Curiosidades</button>
+                            <div id="curiosidades-geradas-america" class="mt-2 p-4 bg-purple-50 rounded-md border border-purple-200 min-h-[50px]">
+                                <p class="text-gray-500 italic">Curiosidades sobre América aparecerão aqui...</p>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-6 border-t border-gray-300">
+                            <h4 class="text-xl font-semibold text-indigo-700 my-3">✨ Frases Essenciais e Etiqueta Cultural para América</h4>
+                            <button id="btn-frases-america" data-continent="América" class="btn-primary text-sm mb-4">✨ Gerar Frases e Dicas</button>
+                            <div id="frases-geradas-america" class="mt-2 p-4 bg-green-50 rounded-md border border-green-200 min-h-[50px]">
+                                <p class="text-gray-500 italic">Frases e dicas de etiqueta para América aparecerão aqui...</p>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-6 border-t border-gray-300">
+                            <h4 class="text-xl font-semibold text-indigo-700 my-3">✨ Sugestões de Pratos Típicos de América</h4>
+                            <button id="btn-pratos-america" data-continent="América" class="btn-primary text-sm mb-4">✨ Gerar Sugestões de Pratos</button>
+                            <div id="pratos-gerados-america" class="mt-2 p-4 bg-orange-50 rounded-md border border-orange-200 min-h-[50px]">
+                                <p class="text-gray-500 italic">Sugestões de pratos típicos de América aparecerão aqui...</p>
+                            </div>
+                        </div>
+                        <button onclick="showHubContent('dicas-hub', 'dica-america-content')" class="btn-secondary">Voltar às Dicas</button>
+                    </div>
+
+                    <div id="dica-asia-content" class="detail-content-item">
+                        <h2 class="text-3xl md:text-4xl font-bold text-blue-700 mb-8 text-center">Dicas Detalhadas para Ásia</h2>
+                        <p class="text-lg text-gray-700 leading-relaxed mb-5">Aqui encontrará informações mais aprofundadas e ferramentas de IA para a sua viagem à Ásia.</p>
+                        <p class="text-lg text-gray-700 leading-relaxed mb-5">
+                            <span class="tip-item">Compre um chip de celular local assim que chegar para dados móveis baratos. Utilize a extensa rede de comboios e autocarros para viagens longas, que são mais económicos e cénicos que táxis ou voos curtos.</span>
+                        </p>
+                        <div class="mt-6 pt-6 border-t border-gray-300">
+                            <h4 class="text-xl font-semibold text-indigo-700 my-3">✨ Curiosidades e Factos Interessantes sobre Ásia</h4>
+                            <button id="btn-curiosidades-asia" data-continent="Ásia" class="btn-primary text-sm mb-4">✨ Gerar Curiosidades</button>
+                            <div id="curiosidades-geradas-asia" class="mt-2 p-4 bg-purple-50 rounded-md border border-purple-200 min-h-[50px]">
+                                <p class="text-gray-500 italic">Curiosidades sobre Ásia aparecerão aqui...</p>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-6 border-t border-gray-300">
+                            <h4 class="text-xl font-semibold text-indigo-700 my-3">✨ Frases Essenciais e Etiqueta Cultural para Ásia</h4>
+                            <button id="btn-frases-asia" data-continent="Ásia" class="btn-primary text-sm mb-4">✨ Gerar Frases e Dicas</button>
+                            <div id="frases-geradas-asia" class="mt-2 p-4 bg-green-50 rounded-md border border-green-200 min-h-[50px]">
+                                <p class="text-gray-500 italic">Frases e dicas de etiqueta para Ásia aparecerão aqui...</p>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-6 border-t border-gray-300">
+                            <h4 class="text-xl font-semibold text-indigo-700 my-3">✨ Sugestões de Pratos Típicos de Ásia</h4>
+                            <button id="btn-pratos-asia" data-continent="Ásia" class="btn-primary text-sm mb-4">✨ Gerar Sugestões de Pratos</button>
+                            <div id="pratos-gerados-asia" class="mt-2 p-4 bg-orange-50 rounded-md border border-orange-200 min-h-[50px]">
+                                <p class="text-gray-500 italic">Sugestões de pratos típicos de Ásia aparecerão aqui...</p>
+                            </div>
+                        </div>
+                        <button onclick="showHubContent('dicas-hub', 'dica-asia-content')" class="btn-secondary">Voltar às Dicas</button>
+                    </div>
+
+                    <div id="dica-europa-content" class="detail-content-item">
+                        <h2 class="text-3xl md:text-4xl font-bold text-blue-700 mb-8 text-center">Dicas Detalhadas para Europa</h2>
+                        <p class="text-lg text-gray-700 leading-relaxed mb-5">Aqui encontrará informações mais aprofundadas e ferramentas de IA para a sua viagem à Europa.</p>
+                        <p class="text-lg text-gray-700 leading-relaxed mb-5">
+                            <span class="tip-item">Viaje de comboio com passes como Eurail ou Interrail se planeia visitar múltiplos países. Considere ficar em hostels bem avaliados ou usar plataformas como Couchsurfing para acomodação gratuita e intercâmbio cultural.</span>
+                        </p>
+                        <div class="mt-6 pt-6 border-t border-gray-300">
+                            <h4 class="text-xl font-semibold text-indigo-700 my-3">✨ Curiosidades e Factos Interessantes sobre Europa</h4>
+                            <button id="btn-curiosidades-europa" data-continent="Europa" class="btn-primary text-sm mb-4">✨ Gerar Curiosidades</button>
+                            <div id="curiosidades-geradas-europa" class="mt-2 p-4 bg-purple-50 rounded-md border border-purple-200 min-h-[50px]">
+                                <p class="text-gray-500 italic">Curiosidades sobre Europa aparecerão aqui...</p>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-6 border-t border-gray-300">
+                            <h4 class="text-xl font-semibold text-indigo-700 my-3">✨ Frases Essenciais e Etiqueta Cultural para Europa</h4>
+                            <button id="btn-frases-europa" data-continent="Europa" class="btn-primary text-sm mb-4">✨ Gerar Frases e Dicas</button>
+                            <div id="frases-geradas-europa" class="mt-2 p-4 bg-green-50 rounded-md border border-green-200 min-h-[50px]">
+                                <p class="text-gray-500 italic">Frases e dicas de etiqueta para Europa aparecerão aqui...</p>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-6 border-t border-gray-300">
+                            <h4 class="text-xl font-semibold text-indigo-700 my-3">✨ Sugestões de Pratos Típicos de Europa</h4>
+                            <button id="btn-pratos-europa" data-continent="Europa" class="btn-primary text-sm mb-4">✨ Gerar Sugestões de Pratos</button>
+                            <div id="pratos-gerados-europa" class="mt-2 p-4 bg-orange-50 rounded-md border border-orange-200 min-h-[50px]">
+                                <p class="text-gray-500 italic">Sugestões de pratos típicos de Europa aparecerão aqui...</p>
+                            </div>
+                        </div>
+                        <button onclick="showHubContent('dicas-hub', 'dica-europa-content')" class="btn-secondary">Voltar às Dicas</button>
+                    </div>
+
+                    <div id="dica-oceania-content" class="detail-content-item">
+                        <h2 class="text-3xl md:text-4xl font-bold text-blue-700 mb-8 text-center">Dicas Detalhadas para Oceânia</h2>
+                        <p class="text-lg text-gray-700 leading-relaxed mb-5">Aqui encontrará informações mais aprofundadas e ferramentas de IA para a sua viagem à Oceânia.</p>
+                        <p class="text-lg text-gray-700 leading-relaxed mb-5">
+                            <span class="tip-item">Para economizar na Austrália e Nova Zelândia, considere trabalhar como voluntário em quintas (WWOOF), alugar uma campervan com cozinha para usar campings gratuitos ou de baixo custo e cozinhar suas próprias refeições.</span>
+                        </p>
+                        <div class="mt-6 pt-6 border-t border-gray-300">
+                            <h4 class="text-xl font-semibold text-indigo-700 my-3">✨ Curiosidades e Factos Interessantes sobre Oceânia</h4>
+                            <button id="btn-curiosidades-oceania" data-continent="Oceânia" class="btn-primary text-sm mb-4">✨ Gerar Curiosidades</button>
+                            <div id="curiosidades-geradas-oceania" class="mt-2 p-4 bg-purple-50 rounded-md border border-purple-200 min-h-[50px]">
+                                <p class="text-gray-500 italic">Curiosidades sobre Oceânia aparecerão aqui...</p>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-6 border-t border-gray-300">
+                            <h4 class="text-xl font-semibold text-indigo-700 my-3">✨ Frases Essenciais e Etiqueta Cultural para Oceânia</h4>
+                            <button id="btn-frases-oceania" data-continent="Oceânia" class="btn-primary text-sm mb-4">✨ Gerar Frases e Dicas</button>
+                            <div id="frases-geradas-oceania" class="mt-2 p-4 bg-green-50 rounded-md border border-green-200 min-h-[50px]">
+                                <p class="text-gray-500 italic">Frases e dicas de etiqueta para Oceânia aparecerão aqui...</p>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-6 border-t border-gray-300">
+                            <h4 class="text-xl font-semibold text-indigo-700 my-3">✨ Sugestões de Pratos Típicos de Oceânia</h4>
+                            <button id="btn-pratos-oceania" data-continent="Oceânia" class="btn-primary text-sm mb-4">✨ Gerar Sugestões de Pratos</button>
+                            <div id="pratos-gerados-oceania" class="mt-2 p-4 bg-orange-50 rounded-md border border-orange-200 min-h-[50px]">
+                                <p class="text-gray-500 italic">Sugestões de pratos típicos de Oceânia aparecerão aqui...</p>
+                            </div>
+                        </div>
+                        <button onclick="showHubContent('dicas-hub', 'dica-oceania-content')" class="btn-secondary">Voltar às Dicas</button>
+                    </div>
+
+                    <div id="dica-antartida-content" class="detail-content-item">
+                        <h2 class="text-3xl md:text-4xl font-bold text-blue-700 mb-8 text-center">Dicas Detalhadas para Antártida</h2>
+                        <p class="text-lg text-gray-700 leading-relaxed mb-5">Aqui encontrará informações mais aprofundadas e ferramentas de IA para a sua viagem à Antártida.</p>
+                        <p class="text-lg text-gray-700 leading-relaxed mb-5">
+                            <span class="tip-item">Procure por promoções em cruzeiros de expedição ou científicos, especialmente de última hora em Ushuaia. Leve seus próprios snacks e bebidas não alcoólicas (se permitido pelo navio) e alugue ou compre equipamentos essenciais antes da viagem para evitar preços inflacionados.</span>
+                        </p>
+                        <div class="mt-6 pt-6 border-t border-gray-300">
+                            <h4 class="text-xl font-semibold text-indigo-700 my-3">✨ Curiosidades e Factos Interessantes sobre Antártida</h4>
+                            <button id="btn-curiosidades-antartida" data-continent="Antártida" class="btn-primary text-sm mb-4">✨ Gerar Curiosidades</button>
+                            <div id="curiosidades-geradas-antartida" class="mt-2 p-4 bg-purple-50 rounded-md border border-purple-200 min-h-[50px]">
+                                <p class="text-gray-500 italic">Curiosidades sobre Antártida aparecerão aqui...</p>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-6 border-t border-gray-300">
+                            <h4 class="text-xl font-semibold text-indigo-700 my-3">✨ Frases Essenciais e Etiqueta Cultural para Antártida</h4>
+                            <button id="btn-frases-antartida" data-continent="Antártida" class="btn-primary text-sm mb-4">✨ Gerar Frases e Dicas</button>
+                            <div id="frases-geradas-antartida" class="mt-2 p-4 bg-green-50 rounded-md border border-green-200 min-h-[50px]">
+                                <p class="text-gray-500 italic">Frases e dicas de etiqueta para Antártida aparecerão aqui...</p>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-6 border-t border-gray-300">
+                            <h4 class="text-xl font-semibold text-indigo-700 my-3">✨ Sugestões de Pratos Típicos de Antártida</h4>
+                            <button id="btn-pratos-antartida" data-continent="Antártida" class="btn-primary text-sm mb-4">✨ Gerar Sugestões de Pratos</button>
+                            <div id="pratos-gerados-antartida" class="mt-2 p-4 bg-orange-50 rounded-md border border-orange-200 min-h-[50px]">
+                                <p class="text-gray-500 italic">Sugestões de pratos típicos de Antártida aparecerão aqui...</p>
+                            </div>
+                        </div>
+                        <button onclick="showHubContent('dicas-hub', 'dica-antartida-content')" class="btn-secondary">Voltar às Dicas</button>
+                    </div>
+
+                    <div id="dicas-gerais-content" class="detail-content-item">
+                        <h2 class="text-3xl md:text-4xl font-bold text-blue-700 mb-8 text-center">Dicas Gerais Essenciais para Qualquer Viajante</h2>
+                         <img src="img/20.jpg" alt="[Image of Mala de viagem com mapa e passaporte]" class="destination-image w-full h-auto object-cover" onerror="this.onerror=null;this.src='https://placehold.co/800x450/cccccc/ffffff?text=Imagem+Indisponível';">
+                         <p class="text-lg text-gray-700 leading-relaxed mb-10 text-center max-w-3xl mx-auto">Independentemente do destino, algumas dicas são universais e podem transformar sua experiência de viagem, tornando-a mais segura, tranquila e prazerosa. Confira nossos conselhos para todos os aventureiros!</p>
+                        <div class="space-y-10">
+                            <div class="tip-category"><h3 class="text-2xl font-semibold text-indigo-700 mb-4">Planeamento da Viagem</h3><ul class="list-disc list-inside space-y-3 text-gray-700 pl-2"><li><strong>Pesquisa Detalhada:</strong> Antes de escolher o destino, pesquise sobre o clima, cultura local, costumes, segurança, moeda, idioma e principais atrações.</li><li><strong>Orçamento Realista:</strong> Defina um orçamento claro para sua viagem, incluindo passagens, hospedagem, alimentação, passeios, transporte local, seguro e uma reserva para imprevistos.</li><li><strong>Documentação em Dia:</strong> Verifique a validade do seu passaporte (geralmente precisa ter no mínimo 6 meses de validade), necessidade de vistos, vacinas obrigatórias (como febre amarela) e PID (Permissão Internacional para Dirigir), se for alugar um carro.</li><li><strong>Seguro Viagem:</strong> Essencial! Contrate um seguro viagem que cubra despesas médicas, hospitalares, odontológicas, extravio de bagagem e cancelamento de voos.</li><li><strong>Reservas Antecipadas:</strong> Compre passagens aéreas e reserve hospedagem com antecedência, especialmente se for viajar em alta temporada, para garantir melhores preços e disponibilidade.</li><li><strong>Roteiro Flexível:</strong> Tenha um plano, mas permita-se flexibilidade para imprevistos ou para aproveitar oportunidades inesperadas.</li></ul></div>
+                            <div class="tip-category"><h3 class="text-2xl font-semibold text-indigo-700 mb-4">Fazendo as Malas de Forma Inteligente</h3><ul class="list-disc list-inside space-y-3 text-gray-700 pl-2"><li><strong>Menos é Mais:</strong> Leve apenas o essencial. Faça uma lista e opte por roupas versáteis que possam ser combinadas de diferentes formas e adequadas ao clima do destino.</li><li><strong>Organização:</strong> Utilize organizadores de mala ou sacos a vácuo para otimizar o espaço. Enrole as roupas em vez de dobrá-las.</li><li><strong>Itens Essenciais na Bagagem de Mão:</strong> Leve documentos, dinheiro/cartões, eletrónicos, medicamentos de uso contínuo (com receita médica), uma muda de roupa básica e um kit de higiene pessoal pequeno.</li><li><strong>Líquidos e Eletrónicos:</strong> Verifique as regras da companhia aérea para transporte de líquidos na bagagem de mão. Baterias externas (power banks) geralmente devem ir na bagagem de mão.</li><li><strong>Identificação:</strong> Coloque etiquetas de identificação com seu nome, telefone e e-mail tanto por fora quanto por dentro da mala despachada.</li></ul></div>
+                            <div class="tip-category"><h3 class="text-2xl font-semibold text-indigo-700 mb-4">Segurança e Bem-Estar Durante a Viagem</h3><ul class="list-disc list-inside space-y-3 text-gray-700 pl-2"><li><strong>Mantenha-se Conectado:</strong> Informe amigos ou familiares sobre seu itinerário. Considere adquirir um chip de celular local ou um plano de roaming internacional.</li><li><strong>Segurança dos Pertences:</strong> Use doleiras ou pochetes internas para dinheiro e documentos importantes. Evite exibir objetos de valor. Tenha atenção redobrada em locais movimentados.</li><li><strong>Cópias de Documentos:</strong> Tenha cópias (físicas e digitais, salvas na nuvem) do seu passaporte, visto, apólice de seguro, reservas de voos e hotéis.</li><li><strong>Saúde:</strong> Beba água engarrafada em locais onde a água da torneira não é potável. Lave as mãos com frequência. Leve uma pequena farmacinha com medicamentos básicos.</li><li><strong>Respeite a Cultura Local:</strong> Informe-se sobre os costumes, tradições e etiqueta do país visitado. Vista-se de forma apropriada, especialmente ao visitar locais religiosos.</li><li><strong>Transporte Seguro:</strong> Utilize táxis oficiais ou aplicativos de transporte confiáveis. Se usar transporte público, informe-se sobre as rotas e horários.</li></ul></div>
+                        </div>
+                        <div class="tip-category mt-10">
+                            <h3 class="text-2xl font-semibold text-indigo-700 mb-4">✨ Checklist de Viagem Inteligente com IA</h3>
+                            <div id="checklist-ia-controls" class="space-y-3 mb-4 p-4 bg-slate-50 rounded-md border">
+                                <div>
+                                    <label for="checklist-destino" class="form-label">Destino (País/Continente):</label>
+                                    <input type="text" id="checklist-destino" placeholder="Ex: Europa, Japão" class="form-input w-full sm:w-2/3 p-2 border border-gray-300 rounded-md">
+                                </div>
+                                <div>
+                                    <label for="checklist-dias" class="form-label">Número de dias:</label>
+                                    <input type="number" id="checklist-dias" value="10" min="1" class="form-input w-full sm:w-1/3 p-2 border border-gray-300 rounded-md">
+                                </div>
+                                <button id="btn-gerar-checklist" class="btn-primary text-sm">✨ Gerar Checklist</button>
+                            </div>
+                            <div id="checklist-gerado-container" class="mt-4 p-4 bg-emerald-50 rounded-md border border-emerald-200 min-h-[150px]">
+                                <p class="text-gray-500 italic">Seu checklist personalizado aparecerá aqui...</p>
+                                <div id="checklist-gerado" class="gemini-output"></div>
+                            </div>
+                        </div>
+                        <button onclick="showHubContent('dicas-hub', 'dicas-gerais-content')" class="btn-secondary">Voltar às Dicas</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="roteiros-hub" aria-labelledby="roteiros-heading">
+                <div class="content-card p-8 md:p-10">
+                    <div class="hub-content"> 
+                        <h2 id="roteiros-heading" class="text-4xl md:text-5xl font-bold text-blue-700 mb-10 text-center">🗺️ Roteiros Incríveis por Continente</h2>
+                        <p class="text-lg text-gray-700 leading-relaxed mb-12 text-center max-w-4xl mx-auto">
+                           Inspire-se com nossos itinerários cuidadosamente planeados para cada canto do mundo. Estes são pontos de partida para aventuras memoráveis!
+                        </p>
+                        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-10 continent-section-grid">
+                            <div class="continent-section">
+                                <h3>✈️ África</h3> 
+                                <div class="roteiro-card">
+                                    <h5>Aventura Clássica na África</h5>
+                                    <p class="roteiro-locais">
+                                        Safari no Quénia (Masai Mara)<br>
+                                        e Tanzânia (Serengeti e Ngorongoro),<br>
+                                        culminando com alguns dias de relaxamento<br>
+                                        nas praias paradisíacas de Zanzibar.
+                                    </p>
+                                    <p class="roteiro-duracao">Período Médio Sugerido: 15-20 dias</p>
+                                </div>
+                            </div>
+                            <div class="continent-section">
+                                <h3>✈️ América</h3> 
+                                <div class="roteiro-card">
+                                    <h5>Jornada Andina e Amazónica</h5>
+                                    <p class="roteiro-locais">
+                                        Trilha Inca para Machu Picchu no Peru,<br>
+                                        seguida por uma imersão na Floresta Amazónica no Brasil<br> (região de Manaus ou Alter do Chão),<br>
+                                        e finalizando com as paisagens glaciais da Patagónia na Argentina<br> (El Calafate e El Chaltén).
+                                    </p>
+                                    <p class="roteiro-duracao">Período Médio Sugerido: 25-35 dias</p>
+                                </div>
+                            </div>
+                            <div class="continent-section">
+                                <h3>✈️ Ásia</h3> 
+                                <div class="roteiro-card">
+                                    <h5>Explorando o Sudeste Asiático</h5>
+                                    <p class="roteiro-locais">
+                                        Comece pela Tailândia (Bangkok, Chiang Mai, ilhas),<br>
+                                        siga para o Camboja (templos de Angkor Wat),<br>
+                                        explore o Vietname (Hanói, Baía de Ha Long, Hoi An, Ho Chi Minh City),<br>
+                                        e finalize no Laos (Luang Prabang, Vang Vieng).
+                                    </p>
+                                    <p class="roteiro-duracao">Período Médio Sugerido: 20-30 dias</p>
+                                </div>
+                            </div>
+                            <div class="continent-section">
+                                <h3>✈️ Europa</h3> 
+                                <div class="roteiro-card">
+                                    <h5>Descoberta dos Bálcãs (Interrail)</h5>
+                                    <p class="roteiro-locais">
+                                        Inicie na Eslovénia (Ljubljana, Lago Bled),<br>
+                                        desça pela costa da Croácia (Dubrovnik, Split, ilhas),<br>
+                                        explore a beleza selvagem de Montenegro (Kotor, Durmitor),<br>
+                                        e finalize na Albânia (Riviera Albanesa, Berat).
+                                    </p>
+                                    <p class="roteiro-duracao">Período Médio Sugerido: 18-25 dias</p>
+                                </div>
+                            </div>
+                            <div class="continent-section">
+                                <h3>✈️ Oceânia</h3> 
+                                <div class="roteiro-card">
+                                    <h5>Aventura Dupla na Oceânia</h5>
+                                    <p class="roteiro-locais">
+                                        Road trip completa pela Nova Zelândia<br> (explorando as Ilhas Norte e Sul, de Auckland a Queenstown),<br>
+                                        combinada com dias de surf, mergulho e relaxamento<br> nas águas cristalinas de Fiji.
+                                    </p>
+                                    <p class="roteiro-duracao">Período Médio Sugerido: 20-28 dias</p>
+                                </div>
+                            </div>
+                            <div class="continent-section">
+                                <h3>✈️ Antártida</h3> 
+                                <div class="roteiro-card">
+                                    <h5>Expedição ao Continente Branco</h5>
+                                    <p class="roteiro-locais">
+                                        Cruzeiro partindo de Ushuaia (Argentina),<br> cruzando a Passagem de Drake,<br>
+                                        explorando a Península Antártica,<br> visitando a Ilha Rei George e diversas estações de pesquisa,<br>
+                                        com desembarques para observação de pinguins, focas e paisagens glaciais.
+                                    </p>
+                                    <p class="roteiro-duracao">Período Médio Sugerido: 10-14 dias (cruzeiro)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="contato" aria-labelledby="contact-heading">
+                <div class="content-card p-8 md:p-10 max-w-3xl mx-auto">
+                    <h2 id="contact-heading" class="text-4xl md:text-5xl font-bold text-blue-700 mb-10 text-center">Entre em Contacto</h2>
+                    <p class="text-lg text-gray-700 leading-relaxed mb-10 text-center">
+                        Adoraríamos ouvir de você! Se tiver dúvidas, sugestões, parcerias ou apenas quiser compartilhar suas experiências de viagem, preencha o formulário abaixo ou utilize nossos outros canais de contacto.
+                    </p>
+                    <form id="contactForm" class="space-y-7">
+                        <div>
+                            <label for="name" class="form-label">Nome Completo</label>
+                            <input type="text" name="name" id="name" required class="form-input mt-1 block w-full p-3 border border-gray-300 rounded-md shadow-sm" placeholder="Seu nome aqui">
+                        </div>
+                        <div>
+                            <label for="email" class="form-label">E-mail</label>
+                            <input type="email" name="email" id="email" required class="form-input mt-1 block w-full p-3 border border-gray-300 rounded-md shadow-sm" placeholder="seu.email@exemplo.com">
+                        </div>
+                        <div>
+                            <label for="subject" class="form-label">Assunto</label>
+                            <input type="text" name="subject" id="subject" required class="form-input mt-1 block w-full p-3 border border-gray-300 rounded-md shadow-sm" placeholder="Sobre o que gostaria de falar?">
+                        </div>
+                        <div>
+                            <label for="message" class="form-label">Mensagem</label>
+                            <textarea name="message" id="message" rows="5" required class="form-input mt-1 block w-full p-3 border border-gray-300 rounded-md shadow-sm" placeholder="Escreva sua mensagem..."></textarea>
+                        </div>
+                        <div class="text-center pt-2">
+                            <button type="submit" class="btn-submit">Enviar Mensagem</button>
+                        </div>
+                    </form>
+                    <div id="formMessage" class="mt-6 text-center" role="status" aria-live="polite"></div>
+                    <div class="mt-12 pt-8 border-t border-gray-300 text-center">
+                        <h3 class="text-xl font-semibold text-gray-700 mb-3">Outras Formas de Contacto</h3>
+                        <p class="text-gray-600">E-mail: <a href="mailto:contato@aventurasglobais.com" class="text-blue-600 hover:underline">contato@aventurasglobais.com</a></p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="bg-gray-800 text-white text-center p-10 mt-16 rounded-xl shadow-inner">
+            <p>&copy; <span id="currentYear"></span> Aventuras pelo Mundo. Todos os direitos reservados.</p>
+            <p class="text-sm text-gray-400 mt-2">Inspirando sua próxima jornada pelo mundo.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const mainNav = document.getElementById('mainNav');
+            // Calcula a altura da navegação para o offset de scroll
+            const getNavHeight = () => mainNav.offsetHeight + parseInt(getComputedStyle(mainNav).top) + parseInt(getComputedStyle(mainNav).marginBottom);
+
+            // Adiciona event listeners para scroll suave nos links de navegação e botões de destaque
+            document.querySelectorAll('nav a[href^="#"], .main-nav-scroller[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+
+                    if (targetElement) {
+                        // Se for um hub (destinos, dicas, roteiros), garante que o conteúdo principal do hub esteja visível
+                        if (targetId === '#destinos-hub' || targetId === '#dicas-hub' || targetId === '#roteiros-hub') {
+                            const sectionHubContent = targetElement.querySelector('.hub-content');
+                            const allDetailItemsInSection = targetElement.querySelectorAll('.detail-content-item');
+                            if(sectionHubContent) sectionHubContent.style.display = 'block';
+                            allDetailItemsInSection.forEach(item => {
+                                item.style.display = 'none';
+                                item.classList.remove('detail-visible');
+                            });
+                        }
+                        
+                        const navHeight = getNavHeight();
+                        const elementPosition = targetElement.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - navHeight + 20; 
+
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: "smooth"
+                        });
+                    }
+                });
+            });
+
+            // Lógica para ativar o link de navegação conforme a secção visível
+            const sections = document.querySelectorAll('main section[id]');
+            const navLinks = document.querySelectorAll('nav#mainNav ul li a');
+
+            window.addEventListener('scroll', () => {
+                const navHeight = getNavHeight();
+                let currentSectionId = 'home'; 
+                let minDistance = Infinity;
+
+                sections.forEach(section => {
+                    const rect = section.getBoundingClientRect();
+                    // Distância do topo da secção ao topo da navegação
+                    const distanceToNavTop = Math.abs(rect.top - navHeight); 
+
+                    // Verifica se a secção está na viewport e é a mais próxima do topo da navegação
+                    if (rect.top <= navHeight + 50 && rect.bottom >= navHeight + 50) { 
+                        if (distanceToNavTop < minDistance) {
+                            minDistance = distanceToNavTop;
+                            currentSectionId = section.getAttribute('id');
+                        }
+                    } else if (rect.top < navHeight + 50 && rect.bottom < navHeight + 50 && rect.bottom > 0) { 
+                         if (distanceToNavTop < minDistance) {
+                            minDistance = distanceToNavTop;
+                            currentSectionId = section.getAttribute('id');
+                        }
+                    }
+                });
+                
+                // Caso especial para a secção 'home' quando no topo da página
+                if (window.pageYOffset < (document.getElementById('home').offsetHeight - navHeight) / 2) {
+                     currentSectionId = 'home';
+                }
+
+                // Remove 'active' de todos e adiciona ao link da secção atual
+                navLinks.forEach(a => {
+                    a.classList.remove('active');
+                    a.removeAttribute('aria-current'); // Remove aria-current
+                    if (a.getAttribute('href').substring(1) === currentSectionId) {
+                        a.classList.add('active');
+                        a.setAttribute('aria-current', 'page'); // Adiciona aria-current
+                    }
+                });
+            }, {passive: true}); // Usa passive: true para melhor performance de scroll
+
+            // Lógica de simulação de envio de formulário de contacto
+            const contactForm = document.getElementById('contactForm');
+            const formMessage = document.getElementById('formMessage');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    formMessage.innerHTML = '<p class="text-green-600 font-semibold">Mensagem enviada com sucesso! (Simulação)</p>';
+                    contactForm.reset();
+                    setTimeout(() => {
+                        formMessage.innerHTML = '';
+                    }, 5000);
+                });
+            }
+
+            // Define o ano atual no rodapé
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+            
+            // Ativa o link 'home' ao carregar a página se estiver no topo
+             if (window.pageYOffset < 50) {
+                document.querySelector('nav#mainNav ul li a[href="#home"]').classList.add('active');
+                document.querySelector('nav#mainNav ul li a[href="#home"]').setAttribute('aria-current', 'page');
+            }
+
+            // --- Funcionalidades da API Gemini ---
+
+            // Função auxiliar para gerir a seleção dos botões de interesse (máximo 2)
+            function setupInterestButtons(containerId) {
+                const interestContainer = document.getElementById(containerId);
+                if (!interestContainer) return;
+                const buttons = interestContainer.querySelectorAll('.btn-interesse');
+                buttons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        const selectedButtons = interestContainer.querySelectorAll('.btn-interesse.selected');
+                        if (button.classList.contains('selected')) {
+                            button.classList.remove('selected');
+                            button.setAttribute('aria-pressed', 'false');
+                        } else {
+                            if (selectedButtons.length < 2) {
+                                button.classList.add('selected');
+                                button.setAttribute('aria-pressed', 'true');
+                            } else {
+                                // Opcional: Mostrar uma mensagem ao utilizador
+                                // alert("Você pode selecionar no máximo 2 interesses."); // Evitar alert()
+                                console.log("Você pode selecionar no máximo 2 interesses.");
+                            }
+                        }
+                    });
+                });
+            }
+            
+            // Função genérica para chamar a API Gemini e exibir o resultado
+            async function generateGeminiContent(name, prompt, outputDivId, loadingMessage) {
+                const outputDiv = document.getElementById(outputDivId);
+                outputDiv.innerHTML = `<p class="loading-text"><span class="spinner"></span>${loadingMessage}</p>`;
+
+                try {
+                    let chatHistory = [{ role: "user", parts: [{ text: prompt }] }];
+                    const payload = { contents: chatHistory };
+                    const apiKey = ""; // Fornecido pelo ambiente Canvas
+                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`;
+                    
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`Erro da API: ${response.status} ${response.statusText}`);
+                    }
+                    const result = await response.json();
+
+                    if (result.candidates && result.candidates.length > 0 &&
+                        result.candidates[0].content && result.candidates[0].content.parts &&
+                        result.candidates[0].content.parts.length > 0) {
+                        const text = result.candidates[0].content.parts[0].text;
+                        // Melhoria na conversão de Markdown para HTML
+                        let htmlText = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>'); // Bold
+                        htmlText = htmlText.replace(/^- (.*$)/gm, '<li>$1</li>'); // Unordered list items (handle - as list marker)
+                        htmlText = htmlText.replace(/^\* (.*$)/gm, '<li>$1</li>'); // Unordered list items (handle * as list marker)
+                        
+                        // Wrap list items in <ul> if not already
+                        if (htmlText.includes('<li>')) {
+                            const parts = htmlText.split(/(<li>.*?<\/li>)/g);
+                            let finalHtml = '';
+                            let inList = false;
+                            parts.forEach(part => {
+                                if (part.startsWith('<li>')) {
+                                    if (!inList) {
+                                        finalHtml += '<ul>';
+                                        inList = true;
+                                    }
+                                    finalHtml += part;
+                                } else {
+                                    if (inList) {
+                                        finalHtml += '</ul>';
+                                        inList = false;
+                                    }
+                                    finalHtml += part.replace(/\n/g, '<br>');
+                                }
+                            });
+                            if (inList) { // Close any open ul tag
+                                finalHtml += '</ul>';
+                            }
+                            outputDiv.innerHTML = `<div class="gemini-output">${finalHtml}</div>`;
+                        } else {
+                            outputDiv.innerHTML = `<div class="gemini-output">${htmlText.replace(/\n/g, '<br>')}</div>`;
+                        }
+                    } else {
+                        console.error("Resposta da API inesperada:", result);
+                        outputDiv.innerHTML = '<p class="text-red-500">Não foi possível gerar o conteúdo. A resposta da API está vazia ou malformada.</p>';
+                    }
+                } catch (error) {
+                    console.error("Erro ao gerar conteúdo:", error);
+                    outputDiv.innerHTML = `<p class="text-red-500">Erro ao gerar conteúdo: ${error.message}. Tente novamente.</p>`;
+                }
+            }
+
+            // Configura os botões de interesse e as funcionalidades Gemini para todos os países com roteiro
+            const countryIdsForRoteiro = ['marrocos', 'quenia', 'africadosul', 'peru', 'costarica', 'brasil', 'tailandia', 'vietna', 'mongolia', 'islandia', 'noruega', 'montenegro', 'novazelandia', 'papua', 'fiji', 'antartida'];
+            
+            countryIdsForRoteiro.forEach(countryId => {
+                setupInterestButtons(`interesses-${countryId}`);
+
+                // Listener para o botão de Roteiro Sugerido
+                const btnGerarRoteiro = document.getElementById(`btn-gerar-roteiro-${countryId}`);
+                if (btnGerarRoteiro) {
+                    btnGerarRoteiro.addEventListener('click', async function() {
+                        const countryName = this.dataset.country;
+                        const diasInput = document.getElementById(`dias-viagem-${countryId}`);
+                        const dias = diasInput.value;
+                        const outputDivId = `roteiro-gerado-${countryId}`;
+                        const selectedInteresseNodes = document.querySelectorAll(`#interesses-${countryId} .btn-interesse.selected`);
+                        const interesses = Array.from(selectedInteresseNodes).map(btn => btn.dataset.interesse).join(', ');
+
+                        if (!dias || parseInt(dias) < 1) {
+                            document.getElementById(outputDivId).innerHTML = '<p class="text-red-500">Por favor, insira um número válido de dias.</p>';
+                            diasInput.focus();
+                            return;
+                        }
+                        if (!interesses) {
+                            document.getElementById(outputDivId).innerHTML = '<p class="text-red-500">Por favor, selecione pelo menos um interesse.</p>';
+                            return;
+                        }
+
+                        const prompt = `Crie um roteiro de viagem sugerido de ${dias} dias para ${countryName} com foco em ${interesses}. Apresente o roteiro de forma clara, dia a dia, com sugestões de atividades e locais a visitar. Use um tom inspirador e prático.`;
+                        await generateGeminiContent(countryName, prompt, outputDivId, 'Gerando roteiro com IA... ✨');
+                    });
+                }
+            });
+
+            // Configura as funcionalidades Gemini para os continentes na seção de Dicas de Viagem
+            const continentIdsForDicas = ['africa', 'america', 'asia', 'europa', 'oceania', 'antartida'];
+
+            continentIdsForDicas.forEach(continentId => {
+                // Listener para o botão de Curiosidades
+                const btnCuriosidades = document.getElementById(`btn-curiosidades-${continentId}`);
+                if (btnCuriosidades) {
+                    btnCuriosidades.addEventListener('click', async function() {
+                        const continentName = this.dataset.continent;
+                        const prompt = `Gere 5 curiosidades interessantes e pouco conhecidas sobre o continente ${continentName}.`;
+                        await generateGeminiContent(continentName, prompt, `curiosidades-geradas-${continentId}`, `Gerando curiosidades sobre ${continentName} com IA... ✨`);
+                    });
+                }
+
+                // Listener para o botão de Frases e Etiqueta
+                const btnFrases = document.getElementById(`btn-frases-${continentId}`);
+                if (btnFrases) {
+                    btnFrases.addEventListener('click', async function() {
+                        const continentName = this.dataset.continent;
+                        const prompt = `Gere 5 frases essenciais para um turista no continente ${continentName} (no idioma mais comum e tradução para português) e 3 dicas importantes de etiqueta cultural para o continente ${continentName}.`;
+                        await generateGeminiContent(continentName, prompt, `frases-geradas-${continentId}`, `Gerando frases e dicas de etiqueta para ${continentName} com IA... ✨`);
+                    });
+                }
+
+                // Listener para o botão de Pratos Típicos
+                const btnPratos = document.getElementById(`btn-pratos-${continentId}`);
+                if (btnPratos) {
+                    btnPratos.addEventListener('click', async function() {
+                        const continentName = this.dataset.continent;
+                        const prompt = `Liste 5 pratos típicos do continente ${continentName} e uma breve descrição de cada um.`;
+                        await generateGeminiContent(continentName, prompt, `pratos-gerados-${continentId}`, `Gerando sugestões de pratos para ${continentName} com IA... ✨`);
+                    });
+                }
+            });
+
+
+            // Gerador de Checklist
+            const btnGerarChecklist = document.getElementById('btn-gerar-checklist');
+            if (btnGerarChecklist) {
+                btnGerarChecklist.addEventListener('click', async function() {
+                    const destinoInput = document.getElementById('checklist-destino');
+                    const diasInput = document.getElementById('checklist-dias');
+                    const destino = destinoInput.value;
+                    const dias = diasInput.value;
+                    const outputDiv = document.getElementById('checklist-gerado');
+                    const outputContainer = document.getElementById('checklist-gerado-container');
+
+
+                    if (!destino.trim()) {
+                        outputDiv.innerHTML = '<p class="text-red-500">Por favor, insira um destino.</p>';
+                        outputContainer.querySelector('.italic').style.display = 'block'; // Mostra o texto inicial
+                        destinoInput.focus();
+                        return;
+                    }
+                     if (!dias || parseInt(dias) < 1) {
+                        outputDiv.innerHTML = '<p class="text-red-500">Por favor, insira um número válido de dias.</p>';
+                        outputContainer.querySelector('.italic').style.display = 'block'; // Mostra o texto inicial
+                        diasInput.focus();
+                        return;
+                    }
+                    
+                    outputContainer.querySelector('.italic').style.display = 'none'; // Esconde o texto inicial
+                    outputDiv.innerHTML = '<p class="loading-text"><span class="spinner"></span>Gerando checklist com IA... ✨</p>';
+
+                    const prompt = `Crie um checklist de viagem detalhado e prático para uma viagem de ${dias} dias para ${destino}. Organize o checklist em categorias como "Documentos Essenciais", "Roupas e Calçados", "Higiene Pessoal", "Saúde e Medicamentos", "Eletrónicos", "Dinheiro e Finanças" e "Outros Itens Úteis". Forneça sugestões específicas dentro de cada categoria.`;
+
+                    try {
+                        let chatHistory = [{ role: "user", parts: [{ text: prompt }] }];
+                        const payload = { contents: chatHistory };
+                        const apiKey = ""; // Fornecido pelo ambiente Canvas
+                        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`;
+                        
+                        const response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+
+                        if (!response.ok) {
+                            throw new Error(`Erro da API: ${response.status} ${response.statusText}`);
+                        }
+                        const result = await response.json();
+                        
+                        if (result.candidates && result.candidates.length > 0 &&
+                            result.candidates[0].content && result.candidates[0].content.parts &&
+                            result.candidates[0].content.parts.length > 0) {
+                            const text = result.candidates[0].content.parts[0].text;
+                            // Melhoria na conversão de Markdown para HTML
+                            let htmlText = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>'); // Bold
+                            htmlText = htmlText.replace(/^- (.*$)/gm, '<li>$1</li>'); // Unordered list items (handle - as list marker)
+                            htmlText = htmlText.replace(/^\* (.*$)/gm, '<li>$1</li>'); // Unordered list items (handle * as list marker)
+                            
+                            // Wrap list items in <ul> if not already
+                            if (htmlText.includes('<li>')) {
+                                const parts = htmlText.split(/(<li>.*?<\/li>)/g);
+                                let finalHtml = '';
+                                let inList = false;
+                                parts.forEach(part => {
+                                    if (part.startsWith('<li>')) {
+                                        if (!inList) {
+                                            finalHtml += '<ul>';
+                                            inList = true;
+                                        }
+                                        finalHtml += part;
+                                    } else {
+                                        if (inList) {
+                                            finalHtml += '</ul>';
+                                            inList = false;
+                                        }
+                                        finalHtml += part.replace(/\n/g, '<br>');
+                                    }
+                                });
+                                if (inList) {
+                                    finalHtml += '</ul>';
+                                }
+                                outputDiv.innerHTML = `<div class="gemini-output">${finalHtml}</div>`;
+                            } else {
+                                outputDiv.innerHTML = `<div class="gemini-output">${htmlText.replace(/\n/g, '<br>')}</div>`;
+                            }
+
+                        } else {
+                            console.error("Resposta da API inesperada:", result);
+                            outputDiv.innerHTML = '<p class="text-red-500">Não foi possível gerar o checklist. A resposta da API está vazia ou malformada.</p>';
+                        }
+                    } catch (error) {
+                        console.error("Erro ao gerar checklist:", error);
+                        outputDiv.innerHTML = `<p class="text-red-500">Erro ao gerar checklist: ${error.message}. Tente novamente.</p>`;
+                    }
+                });
+            }
+
+        }); // Fim do DOMContentLoaded
+
+        /**
+         * Mostra o conteúdo detalhado de um item e esconde o hub.
+         * @param {string} sectionContainerId - O ID da secção que contém o hub e os detalhes.
+         * @param {string} detailItemIdToShow - O ID do item de detalhe a ser exibido.
+         */
+        function showDetailContent(sectionContainerId, detailItemIdToShow) {
+            const sectionContainer = document.getElementById(sectionContainerId);
+            if (!sectionContainer) return;
+
+            const hubContent = sectionContainer.querySelector('.hub-content');
+            const allDetailItems = sectionContainer.querySelectorAll('.detail-content-item');
+            const detailItemToShow = document.getElementById(detailItemIdToShow);
+
+            // Esconde o hub e todos os outros itens de detalhe
+            if (hubContent) hubContent.style.display = 'none';
+            allDetailItems.forEach(item => {
+                item.style.display = 'none'; 
+                item.classList.remove('detail-visible'); 
+            });
+            
+            // Mostra o item de detalhe desejado com transição
+            if (detailItemToShow) {
+                detailItemToShow.style.display = 'block'; 
+                requestAnimationFrame(() => { 
+                    detailItemToShow.classList.add('detail-visible');
+                });
+
+                // Rola para a posição correta da secção
+                const mainNav = document.getElementById('mainNav');
+                const navHeight = mainNav.offsetHeight + parseInt(getComputedStyle(mainNav).top) + parseInt(getComputedStyle(mainNav).marginBottom);
+                const sectionTop = sectionContainer.getBoundingClientRect().top + window.pageYOffset - navHeight + 20;
+                window.scrollTo({ top: sectionTop, behavior: 'smooth' });
+            }
+        }
+
+        /**
+         * Mostra o conteúdo do hub e esconde o item de detalhe atualmente visível.
+         * @param {string} sectionContainerId - O ID da secção que contém o hub e os detalhes.
+         * @param {string} detailItemIdToHide - O ID do item de detalhe a ser escondido.
+         */
+        function showHubContent(sectionContainerId, detailItemIdToHide) {
+            const sectionContainer = document.getElementById(sectionContainerId);
+            if (!sectionContainer) return;
+
+            const hubContent = sectionContainer.querySelector('.hub-content');
+            const detailItemToHide = document.getElementById(detailItemIdToHide);
+
+            // Esconde o item de detalhe com transição
+            if (detailItemToHide) {
+                detailItemToHide.classList.remove('detail-visible');
+                setTimeout(() => {
+                    // Garante que o display só é 'none' se a classe 'detail-visible' não for readicionada
+                    if (!detailItemToHide.classList.contains('detail-visible')) { 
+                        detailItemToHide.style.display = 'none';
+                    }
+                }, 400); // Tempo correspondente à transição CSS
+            }
+            // Mostra o hub e rola para a posição correta
+            if (hubContent) {
+                 hubContent.style.display = 'block';
+                const mainNav = document.getElementById('mainNav');
+                const navHeight = mainNav.offsetHeight + parseInt(getComputedStyle(mainNav).top) + parseInt(getComputedStyle(mainNav).marginBottom);
+                const sectionTop = sectionContainer.getBoundingClientRect().top + window.pageYOffset - navHeight + 20; 
+                window.scrollTo({ top: sectionTop, behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>
